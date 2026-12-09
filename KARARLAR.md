@@ -5,7 +5,7 @@ Her işin sonunda buraya kısa bir satır eklenir. Dil: müşteriye anlatılacak
 ## BRIEF-03 — "Odanı tara" ve yerel sahneler (09.12.2026)
 
 - **Odanı tara:** Ziyaretçi alanını (ev, çocuk odası, ofis, klinik, veteriner, asansör), metrekareyi ve varsa kaynağı (evcil hayvan, nem, duman…) seçiyor; kaç cihaz gerektiğini, yıllık maliyeti ve odanın planını anında görüyor. Rakip sitelerde bu yok; "hangi cihazı, kaç tane?" sorusunu satış ekibine gelmeden yanıtlıyor.
-- **Canlı plan:** Oda ölçüye göre büyüyor, cihazlar ve kapsama halkaları yerleşiyor, kapsama tamamsa "KAPSAMA ✓" yazıyor. Sitenin teknolojik dilini bir hesap makinesine taşıdık.
+- **Canlı 3B tarama (Burcu'nun isteğiyle düz plandan yükseltildi):** Oda, koyu lacivert bir hologram ekranında izometrik 3B olarak çiziliyor. Cihazların etrafında kapsama kubbeleri ve zemine yayılan halkalar var, cihazdan yukarı hidroksil parçacıkları yükseliyor. Seçilen kaynaklar (evcil hayvan, nem…) turuncu rozetlerle havada asılı duruyor. Her değişiklikte bir lazer düzlemi odayı baştan sona tarıyor. Koyu zemin yalnızca bu küçük ekranda; parlak camgöbeği renk de sadece burada kullanılıyor. Hareket azaltma tercihi açık olanlarda animasyonlar duruyor.
 - **İki çıkış:** Küçük alanlarda "Sepete ekle" cihazı ve kartuş aboneliğini birlikte sepete koyuyor. Büyük alan, klinik ve asansörde "Kurumsal teklif al" öne çıkıyor ve formu hesaplanan adetle dolduruyor.
 - **Hesap kuralları örnek:** WADU-02 için 50 m², Nuvohla Room için 40 m² kabul edildi; kartta "örnek hesap" etiketi var. Müşteri onaylayınca tek dosyadan değişiyor.
 - **Sağlık iddiası yok:** Notlar yerleşim ve kullanım önerisi veriyor ("görünür küfte önce kaynağın temizlenmesi gerekir", "sağlıkla ilgili konularda hekiminize danışın").
