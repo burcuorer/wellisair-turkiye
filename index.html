@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/wellisair/hero-urun-mavi.webp">
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/main.css?v=3">
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/main.css?v=5">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -199,6 +199,11 @@
           <circle class="pp" cx="316" cy="126" r="7" fill="url(#gP)"/>
           <text x="300" y="160" text-anchor="middle" class="m-lbl">KİRLETİCİ</text>
         </g>
+        <!-- döngü (adım 4) -->
+        <g class="m-loop">
+          <circle class="loop-ring" cx="200" cy="200" r="150" fill="none" stroke="#5FE3F0" stroke-width="1.5" stroke-dasharray="40 900"/>
+          <text x="200" y="36" text-anchor="middle" class="m-lbl m-lbl--glow">DÖNGÜ · 7/24 · 3,6 W</text>
+        </g>
         <!-- sonuç -->
         <g class="m-res">
           <circle cx="300" cy="104" r="5" fill="#C9E4EE"/><circle cx="318" cy="88" r="4" fill="#C9E4EE"/><circle cx="284" cy="92" r="3.5" fill="#C9E4EE"/><circle cx="308" cy="126" r="4" fill="#C9E4EE"/>
@@ -206,7 +211,7 @@
         </g>
       </svg>
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <p class="mono lab__step-ind" id="stepInd">ADIM 01 / 03</p>
+      <p class="mono lab__step-ind" id="stepInd">ADIM 01 / 04</p>
     </div>
 
     <ol class="lab__steps">
@@ -224,6 +229,11 @@
         <span class="mono glow-t">03 · PARÇALA</span>
         <h3>Kirleticinin hidrojenini koparır, geriye su buharı kalır.</h3>
         <p>OH, mikroorganizmaların, kokuların ve uçucu organik bileşiklerin yapısındaki hidrojeni alarak onları parçalar. Tepkimenin sonunda su buharı ve oksijen kalır. <span class="rapor">RAPOR</span></p>
+      </li>
+      <li class="lstep" data-step="4">
+        <span class="mono glow-t">04 · SÜRDÜR</span>
+        <h3>Döngü durmaz, oda sürekli korunur.</h3>
+        <p>Cihaz gün boyu sessizce üretmeye devam eder; yeni gelen koku ve kirleticiler aynı yolla parçalanır. Size kalan tek iş, yaklaşık 90 günde bir kartuşu değiştirmek.</p>
       </li>
     </ol>
   </div>
@@ -381,12 +391,35 @@
 <!-- 10b. Odanı tara -->
 <section class="tara sec" id="odani-tara" aria-labelledby="scan-title">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="tara__head reveal">
       <h2 id="scan-title">Odanı tara.</h2>
-      <p>Alanını, büyüklüğünü ve havayı neyin yorduğunu seç. Kaç cihaz gerektiğini, yıllık maliyeti ve odanın planını hemen gör.</p>
+      <p>Alanını, büyüklüğünü ve havayı neyin yorduğunu seç; kaç cihaz gerektiğini, yıllık maliyeti ve odanın 3B planını hemen gör.</p>
     </div>
-    <div class="scan__grid">
-      <form class="scan__form" id="scanForm" novalidate>
+    <div class="tara__top">
+        <div class="plan" aria-hidden="true">
+          <svg id="plan" viewBox="0 0 420 300"></svg>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <p class="mono plan__tag" id="planTag">KAPSAMA · %100</p>
+        </div>
+        <div class="result" id="scanResult" aria-live="polite">
+          <div class="result__head">
+            <img id="rImg" src="assets/wellisair/urun-1.webp" alt="" width="1500" height="943">
+            <div>
+              <p class="mono result__k">ÖNERİMİZ <span class="tag-ex">örnek hesap</span></p>
+              <h3 id="rTitle">1 × Wellisair WADU-02</h3>
+            </div>
+          </div>
+          <p class="mono result__data" id="rData">ALAN 25 m² · CİHAZ 1 · KARTUŞ/YIL 4</p>
+          <p class="result__price"><b id="rPrice">24.300 ₺</b><small id="rPriceNote">cihaz + 1 yıllık kartuş aboneliği (örnek)</small></p>
+          <ul class="result__notes" id="rNotes"></ul>
+          <div class="result__cta">
+            <button class="btn btn--solid" type="button" id="rAdd">Sepete ekle</button>
+            <button class="btn btn--line" type="button" id="rQuote">Kurumsal teklif al</button>
+          </div>
+          <p class="result__fine" id="rFine">Hesap yaklaşık bir öneridir. Sepete cihaz ve ilk kartuş eklenir; abonelik 90 günde bir yenilenir.</p>
+        </div>
+    </div>
+    <form class="scan__form tara__form" id="scanForm" novalidate>
         <fieldset class="sstep">
           <legend><span class="mono">01</span>Alan</legend>
           <div class="areas-opt">
@@ -399,6 +432,7 @@
           </div>
         </fieldset>
 
+        <div class="tara__row">
         <fieldset class="sstep" id="stepSize">
           <legend><span class="mono">02</span>Büyüklük</legend>
           <div class="size">
@@ -430,33 +464,8 @@
             <label class="sopt"><input type="checkbox" name="k" value="hassas"><span>Hassas biri var</span></label>
           </div>
         </fieldset>
+        </div>
       </form>
-
-      <div class="scan__side">
-        <div class="plan" aria-hidden="true">
-          <svg id="plan" viewBox="0 0 420 300"></svg>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <p class="mono plan__tag" id="planTag">KAPSAMA · %100</p>
-        </div>
-        <div class="result" id="scanResult" aria-live="polite">
-          <div class="result__head">
-            <img id="rImg" src="assets/wellisair/urun-1.webp" alt="" width="1500" height="943">
-            <div>
-              <p class="mono result__k">ÖNERİMİZ <span class="tag-ex">örnek hesap</span></p>
-              <h3 id="rTitle">1 × Wellisair WADU-02</h3>
-            </div>
-          </div>
-          <p class="mono result__data" id="rData">ALAN 25 m² · CİHAZ 1 · KARTUŞ/YIL 4</p>
-          <p class="result__price"><b id="rPrice">24.300 ₺</b><small id="rPriceNote">cihaz + 1 yıllık kartuş aboneliği (örnek)</small></p>
-          <ul class="result__notes" id="rNotes"></ul>
-          <div class="result__cta">
-            <button class="btn btn--solid" type="button" id="rAdd">Sepete ekle</button>
-            <button class="btn btn--line" type="button" id="rQuote">Kurumsal teklif al</button>
-          </div>
-          <p class="result__fine" id="rFine">Hesap yaklaşık bir öneridir. Sepete cihaz ve ilk kartuş eklenir; abonelik 90 günde bir yenilenir.</p>
-        </div>
-      </div>
-    </div>
   </div>
   <div class="scanbar" id="scanBar" hidden>
     <p><b id="sbTitle">1 cihaz</b><span id="sbPrice">~24.300 ₺</span></p>
@@ -600,7 +609,7 @@
   <video controls playsinline preload="none"></video>
 </dialog>
 
-<script src="js/main.js?v=3" defer></script>
-<script src="js/odani-tara.js?v=3" defer></script>
+<script src="js/main.js?v=5" defer></script>
+<script src="js/odani-tara.js?v=5" defer></script>
 </body>
 </html>

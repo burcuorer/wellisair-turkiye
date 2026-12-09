@@ -149,12 +149,12 @@
   /* Laboratuvar adımları */
   const mol = $('#mol'), steps = $$('.lstep'), ind = $('#stepInd');
   const setStep = n => {
-    mol.dataset.step = n; ind.textContent = `ADIM 0${n} / 03`;
+    mol.dataset.step = n; ind.textContent = `ADIM 0${n} / 0${steps.length}`;
     steps.forEach(s => s.classList.toggle('is-on', s.dataset.step == n));
   };
-  if (reduced) { setStep(3); steps.forEach(s => s.classList.add('is-on')); }
+  if (reduced) { setStep(steps.length); steps.forEach(s => s.classList.add('is-on')); }
   else {
-    const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStep(e.target.dataset.step)), { rootMargin: matchMedia('(max-width: 860px)').matches ? '-52% 0px -33% 0px' : '-28% 0px -58% 0px' });
+    const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStep(e.target.dataset.step)), { rootMargin: matchMedia('(max-width: 860px)').matches ? '-50% 0px -35% 0px' : '-22% 0px -62% 0px' });
     steps.forEach(s => sio.observe(s));
   }
 

@@ -69,7 +69,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .logo b { font-weight: 500; color: var(--ink-600); margin-left: 5px; }
 .nav { margin-left: auto; }
 .nav__list { display: flex; gap: 2px; }
-.nav__a { display: block; padding: 10px 14px; border-radius: 10px; color: var(--ink-900); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; position: relative; }
+@media (max-width: 1240px) and (min-width: 1021px) { .nav__a { padding-inline: 9px; } .nav__a::after { left: 9px; right: 9px; } }
+.nav__a { display: block; white-space: nowrap; padding: 10px 14px; border-radius: 10px; color: var(--ink-900); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; position: relative; }
 .nav__a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 1.5px; background: var(--air-700); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .nav__a:hover::after, .has-mega:hover > .nav__a::after { transform: scaleX(1); }
 .has-mega { position: relative; }
@@ -201,7 +202,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes ringSpin { to { transform: rotateX(76deg) rotateZ(360deg); } }
 @keyframes ringPulse { 0% { transform: rotateX(76deg) scale(.6); opacity: .7; } 100% { transform: rotateX(76deg) scale(2); opacity: 0; } }
 .lab__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-3); }
-.lab__steps { padding-bottom: 12vh; }
+.lab__steps { padding-bottom: 46vh; }
+.lab__stage { width: min(100%, calc(100vh - 190px)); justify-self: center; }
 .lab__stage { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; aspect-ratio: 1; border-radius: var(--r-lg); background: radial-gradient(circle at 50% 70%, var(--deep-700) 0%, var(--deep-800) 55%, var(--deep-900) 100%); box-shadow: inset 0 0 0 1px var(--deep-line); overflow: hidden; }
 .lab__stage .corner { border-color: var(--glow); }
 .mol { position: relative; width: 100%; height: 100%; }
@@ -217,15 +219,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes blink { 50% { opacity: .35; } }
 .mol[data-step="1"] .oh { opacity: 1; transform: translate(0, -24px) scale(.8); }
 .mol[data-step="1"] .oh:nth-child(n+3) { opacity: 0; }
-.mol[data-step="2"] .oh, .mol[data-step="3"] .oh { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
-.mol[data-step="2"] .oh { animation: bob 4s ease-in-out infinite; animation-delay: var(--d); }
+.mol[data-step="2"] .oh, .mol[data-step="3"] .oh, .mol[data-step="4"] .oh { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+.mol[data-step="2"] .oh, .mol[data-step="4"] .oh { animation: bob 4s ease-in-out infinite; animation-delay: var(--d); }
 .mol[data-step="3"] .oh:nth-child(3) { transform: translate(80px, -180px) scale(1.05); }
-.mol[data-step="3"] .pp { transform: scale(.15); opacity: 0; }
-.mol[data-step="3"] .m-pol text { opacity: 0; }
-.mol[data-step="3"] .m-res { opacity: 1; }
+.mol[data-step="3"] .pp, .mol[data-step="4"] .pp { transform: scale(.15); opacity: 0; }
+.mol[data-step="3"] .m-pol text, .mol[data-step="4"] .m-pol text { opacity: 0; }
+.mol[data-step="3"] .m-res, .mol[data-step="4"] .m-res { opacity: 1; }
+.mol[data-step="4"] .m-res { opacity: .45; transform: translateY(-14px); }
+.m-res { transition: opacity .8s .4s, transform 1.2s var(--ease); }
+.m-loop { opacity: 0; transition: opacity .6s; }
+.mol[data-step="4"] .m-loop { opacity: 1; }
+.loop-ring { transform-origin: 200px 200px; animation: spin 3.2s linear infinite; filter: drop-shadow(0 0 6px #5FE3F0); }
 @keyframes bob { 50% { translate: 0 -8px; } }
 .lab__steps { display: flex; flex-direction: column; }
-.lstep { min-height: 34vh; display: flex; flex-direction: column; justify-content: center; padding-left: var(--space-3); border-left: 1px solid var(--deep-line); opacity: .35; transition: opacity .5s var(--ease), border-color .5s; position: relative; }
+.lstep { min-height: 26vh; display: flex; flex-direction: column; justify-content: center; padding-left: var(--space-3); border-left: 1px solid var(--deep-line); opacity: .35; transition: opacity .5s var(--ease), border-color .5s; position: relative; }
 .lstep::before { content: ""; position: absolute; left: -4px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--deep-700); transition: .4s; }
 .lstep.is-on { opacity: 1; border-left-color: var(--glow-30); }
 .lstep.is-on::before { background: var(--glow); box-shadow: 0 0 12px var(--glow); }
@@ -241,7 +248,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .dev3d__stage { width: min(76%, 320px); }
   .lab__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .lab__stage { top: calc(var(--header-h) + 8px); z-index: 2; width: min(100%, 300px); justify-self: center; }
-  .lstep { min-height: 40vh; }
+  .lstep { min-height: 32vh; }
+  .lab__steps { padding-bottom: 20vh; }
 }
 
 /* ---------- 6. filtre ile hidroksil ---------- */
@@ -350,7 +358,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
 /* ---------- header: odanı tara ---------- */
-.scan-btn { display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--ice-300); background: var(--white-60); color: var(--air-700); font-size: .875rem; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
+.scan-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--ice-300); background: var(--white-60); color: var(--air-700); font-size: .875rem; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
 .scan-btn:hover { background: var(--white); border-color: var(--air-600); }
 .scan-btn .dot { width: 6px; height: 6px; box-shadow: 0 0 0 3px var(--ice-200); }
 .show-m { display: none; }
@@ -359,7 +367,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- 10b. odanı tara ---------- */
 .tara { background: linear-gradient(180deg, var(--ice-50) 0%, var(--cloud) 100%); position: relative; }
-.scan__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-5); align-items: start; }
+.tara { padding-top: var(--space-4); }
+.tara__head { display: grid; grid-template-columns: auto minmax(0, 34rem); align-items: end; justify-content: space-between; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-3); }
+.tara__head h2 { margin: 0; }
+.tara__head p { margin: 0; color: var(--ink-600); }
+.tara__top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--space-3); align-items: stretch; margin-bottom: var(--space-4); }
+.tara__top .plan { display: grid; align-content: center; }
+.tara__top .result { display: flex; flex-direction: column; }
+.tara__top .result__cta { margin-top: auto; }
+.tara__form { gap: var(--space-3); }
+.tara__form .areas-opt { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tara__form .aopt { aspect-ratio: 4 / 3; }
+.tara__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-4); align-items: start; }
+
 .scan__form { display: grid; gap: var(--space-4); }
 .sstep { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sstep legend { display: flex; align-items: baseline; gap: 12px; padding: 0; margin-bottom: var(--space-2); font: 600 var(--fs-lg)/1.2 var(--font-head); }
@@ -396,7 +416,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .sopt:has(input:checked) span { background: var(--air-700); border-color: var(--air-700); color: var(--white); }
 .sopt:has(input:focus-visible) span { outline: 2px solid var(--air-600); outline-offset: 2px; }
 
-.scan__side { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: var(--space-2); }
 .plan { position: relative; border-radius: var(--r-lg); overflow: hidden; padding: 0; isolation: isolate;
   background:
     radial-gradient(ellipse 70% 60% at 50% 62%, rgba(95, 227, 240, .14), transparent 70%),
@@ -463,11 +482,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .scanbar .btn { min-height: 42px; }
 
 @media (max-width: 960px) {
-  .scan__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .scan__side { position: static; }
+  .tara__top { grid-template-columns: minmax(0, 1fr); }
+  .tara__head { grid-template-columns: minmax(0, 1fr); }
+  .tara__form .areas-opt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tara__row { grid-template-columns: minmax(0, 1fr); }
   .scanbar.is-on { display: flex; }
 }
-@media (max-width: 520px) { .areas-opt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tara__form .areas-opt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { #plan .iso-cov, #plan .iso-ripple, #plan .iso-pt { animation: none; } }
 
 /* ---------- 11. abonelik ---------- */

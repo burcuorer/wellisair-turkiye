@@ -2,6 +2,12 @@
 
 Her işin sonunda buraya kısa bir satır eklenir. Dil: müşteriye anlatılacak gibi, sade.
 
+## Laboratuvar 4. adım ve "Odanı tara" düzeni (09.12.2026 gece)
+
+- **4. adım "Sürdür":** Üret → Yayıl → Parçala adımlarının her biri artık animasyon ekranı sabitken tam oynuyor; dördüncü adım döngünün sürekliliğini (7/24, 3,6 W, 90 günde bir kartuş) anlatıyor ve bölümü kapatıyor. Adımlar arası kaydırma kısaldı.
+- **Odanı tara yeni düzen:** Menüden gelindiğinde ilk görülen şey 3B tarama ve sonuç kartı; alan, büyüklük ve kaynak seçimleri altta. Altı alan kartı tek sırada. Ziyaretçi önce sonucu görüyor, sonra seçimleriyle oynuyor.
+- **Menü:** Dar dizüstü ekranlarda menü yazıları artık iki satıra kırılmıyor.
+
 ## Hizalama ve 3B ürün düzeltmeleri (09.12.2026 akşam)
 
 - **Doğa → Laboratuvar geçişi:** Ormandan koyu bölüme geçerken siyah bir bant ve yarıda kesilmiş bir ürün videosu vardı. Artık doğa görseli doğrudan laboratuvarın laciverdine akıyor, araya kesik girmiyor.
