@@ -1,308 +1,258 @@
-/* ==========================================================================
-   Wellisair Türkiye — prototip etkileşimleri
-   Menü · arama · sepet çekmecesi (sahte veri) · görünce belirme · sayaç
-   Nasıl çalışır adımları · flip kartlar · abonelik · formlar · videolar
-   Ağır kütüphane yok; CSS + IntersectionObserver.
-   ========================================================================== */
+/* Wellisair Türkiye — BRIEF-02 etkileşimleri (kütüphane yok) */
 (() => {
-  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tl = n => new Intl.NumberFormat('tr-TR').format(Math.round(n)) + ' ₺';
 
-  document.documentElement.classList.remove("no-js");
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tl = (n) => "₺ " + Math.round(n).toLocaleString("tr-TR");
+  /* Duyuru şeridi */
+  $('.announce__x')?.addEventListener('click', () => $('#announce').classList.add('is-hidden'));
 
-  /* ---------- Header: kaydırınca incelir ---------- */
-  const header = $(".site-header");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  /* Header */
+  const header = $('#header');
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- Ürünler açılır menüsü (tıklama + klavye) ---------- */
-  $$(".has-drop").forEach((item) => {
-    const btn = $(".drop-toggle", item);
-    const close = () => { item.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); };
-    btn.addEventListener("click", () => {
-      const open = !item.classList.contains("is-open");
-      item.classList.toggle("is-open", open);
-      btn.setAttribute("aria-expanded", String(open));
-    });
-    item.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
-    item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) close(); });
-    document.addEventListener("click", (e) => { if (!item.contains(e.target)) close(); });
-    $$("a", item).forEach((a) => a.addEventListener("click", close));
-  });
-
-  /* ---------- Arama paneli ---------- */
-  const searchBtn = $("[data-search-toggle]");
-  const searchPanel = $("#arama");
-  searchBtn.addEventListener("click", () => {
-    const open = searchPanel.hidden;
-    searchPanel.hidden = !open;
-    searchBtn.setAttribute("aria-expanded", String(open));
-    if (open) $("input", searchPanel).focus();
-  });
-
-  /* ---------- Mobil menü ---------- */
-  const menuBtn = $("[data-menu-toggle]");
-  const mobileMenu = $("#mobil-menu");
-  const setMenu = (open) => {
-    mobileMenu.hidden = !open;
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
-    document.body.classList.toggle("menu-open", open);
+  /* Menü: masaüstünde başlık tıklanınca bölüme gider, üzerine gelince mega menü açılır.
+     Mobilde ilk dokunuş alt menüyü açar. */
+  const burger = $('#burger'), nav = $('#nav');
+  const mobile = () => innerWidth <= 1020;
+  const setNav = open => {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    document.body.style.overflow = open ? 'hidden' : '';
   };
-  menuBtn.addEventListener("click", () => setMenu(mobileMenu.hidden));
-  $$("a", mobileMenu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mobileMenu.hidden) { setMenu(false); menuBtn.focus(); } });
-  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
-
-  /* ---------- Sepet (sahte veri) ---------- */
-  const cart = [
-    { id: "kartus-tek", name: "Kartuş · tek alım", price: 1290, qty: 1, sample: true }
-  ];
-  const drawer = $("#sepet");
-  const backdrop = $(".drawer-backdrop");
-  const cartBtn = $("[data-cart-open]");
-  const countEl = $("[data-cart-count]");
-  const itemsEl = $("[data-cart-items]");
-  const emptyEl = $("[data-cart-empty]");
-  const totalEl = $("[data-cart-total]");
-  let lastFocus = null;
-
-  const renderCart = () => {
-    const count = cart.reduce((s, i) => s + i.qty, 0);
-    const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
-    countEl.textContent = count;
-    countEl.dataset.empty = String(count === 0);
-    cartBtn.setAttribute("aria-label", `Sepet, ${count} ürün`);
-    totalEl.textContent = tl(total) + " (örnek)";
-    emptyEl.hidden = count > 0;
-    itemsEl.innerHTML = cart.map((i) => `
-      <li class="cart-item" data-id="${i.id}">
-        <div class="thumb" aria-hidden="true">görsel</div>
-        <div>
-          <h3>${i.name}</h3>
-          <p class="meta">${tl(i.price)} · örnek</p>
-          <div class="qty">
-            <button type="button" data-dec aria-label="${i.name} adedini azalt">−</button>
-            <span aria-live="polite">${i.qty}</span>
-            <button type="button" data-inc aria-label="${i.name} adedini artır">+</button>
-          </div>
-        </div>
-        <button type="button" class="remove" data-remove>Kaldır</button>
-      </li>`).join("");
-  };
-
-  itemsEl.addEventListener("click", (e) => {
-    const li = e.target.closest(".cart-item");
-    if (!li) return;
-    const idx = cart.findIndex((i) => i.id === li.dataset.id);
-    if (idx < 0) return;
-    if (e.target.closest("[data-inc]")) cart[idx].qty++;
-    else if (e.target.closest("[data-dec]")) cart[idx].qty = Math.max(0, cart[idx].qty - 1);
-    else if (e.target.closest("[data-remove]")) cart[idx].qty = 0;
-    if (cart[idx].qty === 0) cart.splice(idx, 1);
-    renderCart();
-  });
-
-  const openCart = () => {
-    lastFocus = document.activeElement;
-    backdrop.hidden = false;
-    drawer.classList.add("is-open");
-    drawer.setAttribute("aria-hidden", "false");
-    document.body.classList.add("drawer-open");
-    setTimeout(() => drawer.focus(), 50);
-  };
-  const closeCart = () => {
-    backdrop.hidden = true;
-    drawer.classList.remove("is-open");
-    drawer.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("drawer-open");
-    if (lastFocus) lastFocus.focus();
-  };
-  cartBtn.addEventListener("click", openCart);
-  $$("[data-cart-close]").forEach((el) => el.addEventListener("click", closeCart));
-  document.addEventListener("keydown", (e) => {
-    if (!drawer.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeCart();
-    if (e.key === "Tab") { // odak çekmecede kalsın
-      const f = $$("button, a[href], input", drawer).filter((x) => x.offsetParent !== null);
-      if (!f.length) return;
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  burger.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+  $$('.nav a').forEach(a => a.addEventListener('click', e => {
+    const li = a.closest('.has-mega');
+    if (li && a.classList.contains('nav__a') && mobile() && !li.classList.contains('is-open')) {
+      e.preventDefault();
+      $$('.has-mega').forEach(x => { x.classList.remove('is-open'); $('.nav__a', x).setAttribute('aria-expanded', 'false'); });
+      li.classList.add('is-open'); a.setAttribute('aria-expanded', 'true'); return;
     }
-  });
-
-  const addToCart = (item) => {
-    const found = cart.find((i) => i.id === item.id);
-    if (found) found.qty++; else cart.push({ ...item, qty: 1 });
-    renderCart();
-    countEl.classList.add("bump");
-    setTimeout(() => countEl.classList.remove("bump"), 250);
-    openCart();
-  };
-  $$("[data-add-to-cart]").forEach((btn) => btn.addEventListener("click", () => {
-    addToCart({ id: btn.dataset.id, name: btn.dataset.name, price: Number(btn.dataset.price) });
+    setNav(false);
   }));
-  renderCart();
+  $$('.has-mega').forEach(li => {
+    li.addEventListener('mouseenter', () => !mobile() && $('.nav__a', li).setAttribute('aria-expanded', 'true'));
+    li.addEventListener('mouseleave', () => !mobile() && $('.nav__a', li).setAttribute('aria-expanded', 'false'));
+  });
 
-  /* ---------- Kartuş aboneliği ---------- */
-  const CARTRIDGE = 1290;          // örnek fiyat
-  const SUB_DISCOUNT = 0.10;       // örnek %10
-  const subToggle = $("[data-sub-toggle]");
-  const subPrice = $("[data-sub-price]");
-  const subPer = $("[data-sub-per]");
-  const currentMode = () => $("input:checked", subToggle).value;
-  const renderSub = () => {
-    const sub = currentMode() === "abone";
-    subPrice.textContent = tl(sub ? CARTRIDGE * (1 - SUB_DISCOUNT) : CARTRIDGE);
-    subPer.textContent = sub ? "/ 3 ay" : "";
+  /* Görünme */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+  /* Hero: HUD etiketleri */
+  requestAnimationFrame(() => setTimeout(() => $('.hero__stage').classList.add('is-ready'), 300));
+
+  /* Hero sahne geçişi */
+  const scenes = $$('.scene'), tabs = $$('.scenes [role="tab"]'), bar = $('.scenes'), pauseBtn = $('.scenes__pause');
+  const DUR = 6000; let cur = 0, timer = null, paused = reduced;
+  bar.style.setProperty('--dur', DUR + 'ms');
+  const show = i => {
+    cur = (i + scenes.length) % scenes.length;
+    scenes.forEach((s, k) => s.classList.toggle('is-on', k === cur));
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', k === cur);
+      const fill = $('i', t); fill.replaceWith(fill.cloneNode()); // animasyonu yeniden başlat
+    });
   };
-  subToggle.addEventListener("change", renderSub);
-  renderSub();
-  $("[data-add-sub]").addEventListener("click", () => {
-    const sub = currentMode() === "abone";
-    addToCart(sub
-      ? { id: "kartus-abone", name: "Kartuş · 3 ayda bir abonelik", price: CARTRIDGE * (1 - SUB_DISCOUNT) }
-      : { id: "kartus-tek", name: "Kartuş · tek alım", price: CARTRIDGE });
-  });
-
-  /* ---------- Görünce belirme ---------- */
-  const reveals = $$(".reveal");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("is-in"));
-  }
-
-  /* ---------- Sayaç: 8.000 litre ---------- */
-  $$("[data-count-to]").forEach((el) => {
-    const target = Number(el.dataset.countTo);
-    const show = (n) => { el.textContent = Math.round(n).toLocaleString("tr-TR"); };
-    if (reduceMotion || !("IntersectionObserver" in window)) { show(target); return; }
-    const io = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      io.disconnect();
-      const dur = 1800, t0 = performance.now();
-      const tick = (t) => {
-        const p = Math.min(1, (t - t0) / dur);
-        show(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(el);
-  });
-
-  /* ---------- Nasıl çalışır: kaydırmalı adımlar ---------- */
-  const stageSvg = $(".hiw-svg");
-  const steps = $$(".hiw-step");
-  const dots = $$(".hiw-dots li");
-  const setStep = (n) => {
-    stageSvg.dataset.frame = n;
-    steps.forEach((s) => s.classList.toggle("is-active", s.dataset.step === String(n)));
-    dots.forEach((d, i) => d.classList.toggle("is-on", i + 1 === Number(n)));
+  const play = () => { clearInterval(timer); if (!paused) timer = setInterval(() => show(cur + 1), DUR); };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { show(k); play(); }));
+  const setPause = p => {
+    paused = p; bar.classList.toggle('is-paused', p);
+    pauseBtn.setAttribute('aria-pressed', p);
+    pauseBtn.setAttribute('aria-label', p ? 'Sahne geçişini başlat' : 'Sahne geçişini durdur');
+    pauseBtn.innerHTML = p
+      ? '<svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>'
+      : '<svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg>';
+    play();
   };
+  pauseBtn.addEventListener('click', () => setPause(!paused));
+  setPause(paused);
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : play());
 
-  if (reduceMotion) {
-    // Hareket hassasiyeti: her adımın altına statik kare
-    $$("[data-static]").forEach((slot) => {
-      const clone = stageSvg.cloneNode(true);
-      clone.removeAttribute("class");
-      clone.classList.add("hiw-svg");
-      clone.dataset.frame = slot.dataset.static;
-      clone.setAttribute("aria-hidden", "true");
-      // tekrarlanan id'leri önle
-      clone.querySelectorAll("[id]").forEach((n) => n.id = n.id + "-s" + slot.dataset.static);
-      clone.querySelectorAll("use").forEach((u) => u.setAttribute("href", u.getAttribute("href") + "-s" + slot.dataset.static));
-      clone.querySelector("rect").setAttribute("fill", `url(#hiwBg-s${slot.dataset.static})`);
-      slot.appendChild(clone);
-    });
-  } else if ("IntersectionObserver" in window) {
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) setStep(en.target.dataset.step); });
-    }, { rootMargin: mobile ? "-62% 0px -30% 0px" : "-45% 0px -45% 0px" });
-    steps.forEach((s) => io.observe(s));
-  }
-
-  /* ---------- Kullanım alanları: dokununca çevir ---------- */
-  $$(".flip").forEach((card) => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      card.classList.toggle("is-flipped");
-    });
-    card.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); card.classList.toggle("is-flipped"); }
-    });
-  });
-
-  /* ---------- Teklif al: formu doldur ---------- */
-  $$("[data-quote]").forEach((a) => a.addEventListener("click", () => {
-    setTimeout(() => $("#f-ad").focus({ preventScroll: true }), 600);
-  }));
-
-  /* ---------- Kurumsal form (sahte gönderim) ---------- */
-  const corpForm = $("[data-corp-form]");
-  const corpMsg = $("[data-form-msg]");
-  corpForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let firstBad = null;
-    $$("input[required]", corpForm).forEach((inp) => {
-      const bad = !inp.value.trim();
-      inp.setAttribute("aria-invalid", String(bad));
-      if (bad && !firstBad) firstBad = inp;
-    });
-    if (firstBad) {
-      corpMsg.className = "form-msg";
-      corpMsg.textContent = "Lütfen ad, kurum ve iletişim alanlarını doldurun.";
-      firstBad.focus();
-      return;
-    }
-    corpForm.reset();
-    corpMsg.className = "form-msg is-ok";
-    corpMsg.textContent = "Teşekkürler! Talebinizi aldık; en kısa sürede size dönüş yapacağız. (Prototip: form gönderilmedi.)";
-  });
-
-  /* ---------- Bülten (sahte) ---------- */
-  const nlForm = $("[data-nl-form]");
-  const nlMsg = $("[data-nl-msg]");
-  nlForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    nlForm.reset();
-    nlMsg.className = "form-msg is-ok";
-    nlMsg.textContent = "Teşekkürler, kaydınız alındı. (Prototip)";
-  });
-
-  /* ---------- Videolar: tıklanınca yükle ---------- */
-  $$(".video-card").forEach((card) => {
-    const cover = $(".video-cover", card);
-    cover.addEventListener("click", () => {
-      const url = card.dataset.embed;
-      if (url) {
-        const f = document.createElement("iframe");
-        f.src = url + (url.includes("?") ? "&" : "?") + "autoplay=1";
-        f.allow = "autoplay; fullscreen; picture-in-picture";
-        f.allowFullscreen = true;
-        f.title = cover.getAttribute("aria-label").replace("Videoyu oynat: ", "");
-        card.replaceChildren(f);
-      } else {
-        const p = document.createElement("div");
-        p.className = "video-pending";
-        p.setAttribute("role", "status");
-        p.textContent = "Video bağlantısı yakında eklenecek.";
-        cover.after(p);
+  /* Parçacık alanları (hero açık, laboratuvar koyu) */
+  if (!reduced) $$('canvas.particles').forEach(cv => {
+    const ctx = cv.getContext('2d'), dark = cv.dataset.tone === 'dark';
+    let w, h, dpr, pts = [], run = false, raf;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, w * h / (dark ? 9000 : 16000)));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .6, vx: (Math.random() - .5) * .18, vy: -Math.random() * .25 - .05, a: Math.random() * .5 + .25 }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+        ctx.fillStyle = dark ? `rgba(95,227,240,${p.a})` : `rgba(31,127,166,${p.a * .45})`;
+        ctx.fill();
       }
-    });
+      if (dark) { // yakın parçacıklar arasında ince bağ çizgileri
+        ctx.lineWidth = .5;
+        for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = dx * dx + dy * dy;
+          if (d < 3600) { ctx.strokeStyle = `rgba(95,227,240,${.12 * (1 - d / 3600)})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+        }
+      }
+      if (run) raf = requestAnimationFrame(draw);
+    };
+    new ResizeObserver(size).observe(cv); size();
+    new IntersectionObserver(([e]) => { run = e.isIntersecting; cancelAnimationFrame(raf); if (run) draw(); }).observe(cv);
   });
 
-  /* ---------- Hero video: hareket hassasiyetinde durdur ---------- */
-  const heroVideo = $(".hero-video");
-  if (heroVideo && reduceMotion) { heroVideo.pause(); heroVideo.removeAttribute("autoplay"); }
+  /* Doğanın yöntemi: kaydırınca yakınlaşma */
+  const nature = $('.nature');
+  if (nature && !reduced) {
+    const img = $('.nature__img img');
+    const zoom = () => {
+      const r = nature.getBoundingClientRect(), p = Math.min(Math.max(1 - (r.top + r.height) / (innerHeight + r.height), 0), 1);
+      img.style.setProperty('--zoom', (1.14 - p * .14).toFixed(3));
+    };
+    addEventListener('scroll', zoom, { passive: true }); zoom();
+  }
+
+  /* Laboratuvar videosu: görünürken yükle ve oynat */
+  const lv = $('.lab__video');
+  if (lv && !reduced) {
+    let loaded = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!loaded) { const s = $('source', lv); s.src = s.dataset.src; lv.load(); loaded = true; }
+        lv.play().catch(() => {});
+      } else lv.pause();
+    }, { threshold: .2 }).observe(lv);
+  }
+
+  /* Laboratuvar adımları */
+  const mol = $('#mol'), steps = $$('.lstep'), ind = $('#stepInd');
+  const setStep = n => {
+    mol.dataset.step = n; ind.textContent = `ADIM 0${n} / 03`;
+    steps.forEach(s => s.classList.toggle('is-on', s.dataset.step == n));
+  };
+  if (reduced) { setStep(3); steps.forEach(s => s.classList.add('is-on')); }
+  else {
+    const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStep(e.target.dataset.step)), { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(s => sio.observe(s));
+  }
+
+  /* Sayaçlar */
+  const fmt = (v, d) => v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, to = +el.dataset.to, d = +(el.dataset.dec || 0); cio.unobserve(el);
+    if (reduced) { el.textContent = fmt(to, d); return; }
+    const t0 = performance.now();
+    const tick = t => { const p = Math.min((t - t0) / 1600, 1); el.textContent = fmt(to * (1 - (1 - p) ** 3), d); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  $$('.count').forEach(el => cio.observe(el));
+
+  /* Paneli tanıyın */
+  const pnl = $('#pnl'), lbl = $('#pnlLbl');
+  const LBL = { power: 'GÜÇ · AÇIK', fan: 'FAN · ÇALIŞIYOR', voc: 'VOC · İYİ', night: 'GECE MODU', soon: 'KARTUŞ · ~10 GÜN', change: 'KARTUŞU DEĞİŞTİRİN' };
+  const keys = $$('.pkeys button');
+  const setKey = k => {
+    pnl.dataset.k = k; lbl.textContent = LBL[k];
+    keys.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  };
+  keys.forEach(b => { b.addEventListener('click', () => setKey(b.dataset.k)); b.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && setKey(b.dataset.k)); });
+
+  /* Kullanım alanları şeridi */
+  const strip = $('#strip');
+  $$('.areas__nav button').forEach(b => b.addEventListener('click', () => {
+    const card = $('.ac', strip); strip.scrollBy({ left: +b.dataset.dir * (card.offsetWidth + 16), behavior: reduced ? 'auto' : 'smooth' });
+  }));
+
+  /* Kartuş: tek alım / abonelik + döngü halkası */
+  const BASE = 1500, subAdd = $('#subAdd'), fg = $('#cycleFg');
+  const ring = full => fg.style.strokeDashoffset = full ? 0 : 327;
+  $$('.toggle button').forEach(b => b.addEventListener('click', () => {
+    $$('.toggle button').forEach(x => x.setAttribute('aria-checked', x === b));
+    const sub = b.dataset.mode === 'sub', price = sub ? BASE * .9 : BASE;
+    $('#subPrice').textContent = tl(price);
+    $('#subNote').textContent = sub ? '90 günde bir, ücretsiz kargo · istediğiniz zaman iptal' : 'Tek seferlik alım · kargo ödeme adımında';
+    Object.assign(subAdd.dataset, { price, name: sub ? 'Wellisair kartuş · abonelik' : 'Wellisair kartuş', id: sub ? 'kartus-sub' : 'kartus' });
+    ring(sub);
+  }));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ring(true); o.disconnect(); } }, { threshold: .5 }).observe($('.cycle'));
+
+  /* Sepet */
+  const cart = new Map(), drawer = $('#cart'), scrim = $('#scrim'), cartBtn = $('#cartBtn');
+  const openCart = open => {
+    drawer.classList.toggle('is-open', open); drawer.setAttribute('aria-hidden', !open); cartBtn.setAttribute('aria-expanded', open);
+    if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('is-on')); $('#cartClose').focus(); }
+    else { scrim.classList.remove('is-on'); setTimeout(() => (scrim.hidden = true), 300); cartBtn.focus(); }
+  };
+  const render = () => {
+    const list = $('#cartList'); let total = 0, count = 0; list.innerHTML = '';
+    if (!cart.size) list.innerHTML = '<li class="cart__empty">Sepetiniz boş.</li>';
+    cart.forEach((it, id) => {
+      total += it.price * it.qty; count += it.qty;
+      const li = document.createElement('li'); li.className = 'cart__item';
+      li.innerHTML = `<b></b><span>${tl(it.price * it.qty)}</span><div class="qty"><button type="button" aria-label="Azalt" data-d="-1">−</button><output>${it.qty}</output><button type="button" aria-label="Artır" data-d="1">+</button></div>`;
+      $('b', li).textContent = it.name;
+      $$('.qty button', li).forEach(b => b.addEventListener('click', () => { it.qty += +b.dataset.d; if (it.qty < 1) cart.delete(id); render(); }));
+      list.append(li);
+    });
+    $('#cartTotal').textContent = tl(total);
+    const badge = $('#cartCount'); badge.textContent = count; badge.classList.toggle('has', count > 0);
+  };
+  render();
+  $$('.add').forEach(btn => btn.addEventListener('click', () => {
+    const src = btn.dataset.id ? btn : btn.closest('[data-id]');
+    const { id, name, price } = src.dataset;
+    const it = cart.get(id) || { name, price: +price, qty: 0 }; it.qty++; cart.set(id, it); render();
+    const label = btn.textContent; btn.classList.add('is-added'); btn.textContent = 'Sepete eklendi ✓';
+    setTimeout(() => { btn.classList.remove('is-added'); btn.textContent = label; }, 1400);
+  }));
+  cartBtn.addEventListener('click', () => openCart(true));
+  $('#cartClose').addEventListener('click', () => openCart(false));
+  scrim.addEventListener('click', () => openCart(false));
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (drawer.classList.contains('is-open')) openCart(false);
+    else if (nav.classList.contains('is-open')) setNav(false);
+  });
+
+  /* Video penceresi */
+  const dlg = $('#vmodal'), dv = $('video', dlg);
+  $$('.vplay').forEach(b => b.addEventListener('click', () => {
+    dv.src = b.dataset.video; dlg.setAttribute('aria-label', b.dataset.title);
+    dlg.showModal(); dv.play().catch(() => {});
+  }));
+  const closeV = () => { dv.pause(); dv.removeAttribute('src'); dv.load(); if (dlg.open) dlg.close(); };
+  $('.vmodal__x').addEventListener('click', closeV);
+  dlg.addEventListener('close', () => { dv.pause(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeV(); });
+
+  /* Kurumsal form */
+  $('#corpForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const req = $$('[required]', e.target); let first = null;
+    req.forEach(i => { const bad = !i.value.trim(); i.setAttribute('aria-invalid', bad); if (bad && !first) first = i; });
+    $('#f-err').hidden = !first;
+    if (first) { first.focus(); return; }
+    $('#formOk').hidden = false; e.target.reset();
+  });
+  $('#newsForm').addEventListener('submit', e => { e.preventDefault(); const b = $('button', e.target); b.textContent = 'Kaydedildi'; b.disabled = true; });
+
+  /* SSS sekmeleri (ok tuşlarıyla gezilebilir) */
+  const qs = $$('.faq__q [role="tab"]');
+  const pick = q => {
+    qs.forEach(x => { const on = x === q; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  };
+  qs.forEach((q, i) => {
+    q.addEventListener('click', () => pick(q));
+    q.addEventListener('keydown', e => {
+      const n = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (n) { e.preventDefault(); const t = qs[(i + n + qs.length) % qs.length]; pick(t); t.focus(); }
+    });
+  });
 })();

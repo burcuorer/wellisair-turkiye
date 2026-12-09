@@ -1,28 +1,26 @@
 # Görsel ve video kaynakları
 
-Intrafarma, Wellisair ve Airtècnics ürünlerinin Türkiye distribütörüdür; üretici görsel ve videolarını kullanma izni vardır. İndirme: `bash scripts/indir-gorseller.sh`
+Intrafarma, Wellisair ve Airtècnics ürünlerinin Türkiye distribütörüdür; üretici görsel ve videolarını kullanma izni vardır.
+Dosyalar 09.12.2026'da tarayıcı üzerinden indirildi, web için işlendi ve bu klasöre kondu. (Bulut ve terminal ortamı bu sitelere erişemiyor; `scripts/indir-gorseller.sh` erişimi olan bir makinede çalışır.)
 
-## Kullanılacaklar
-| Dosya | Kaynak | Nerede |
-|---|---|---|
-| `wellisair/hero-urun-mavi.webp` | wellisairpure.com slide1 | Hero ürün görseli |
-| `wellisair/cgi-orman-hidroksil.webp` | slide2 | "Doğanın yöntemi" bölümü |
-| `wellisair/cgi-salon-hidroksil.webp` | slide3 | Nasıl çalışır · yayıl |
-| `wellisair/cgi-molekul-parcalama.webp` | slide4 | Nasıl çalışır · parçala |
-| `wellisair/mutfak.webp`, `aile-mutfak.webp` | slide5, slide7 | Kullanım alanı: ev |
-| `wellisair/kartus-takma.webp` | slide6 | Kartuş aboneliği |
-| `wellisair/urun-mavi-zemin.webp` | review panel | Ürün kartı |
-| `wellisair/airtecnics-1..5.jpg` | airtecnics.com | Ürün galerisi |
-| `wellisair/panel/*.webp` | wellisairpure.com | "Paneli tanıyın" (Türkçe etiketle) |
-| `nuvohla-room/1..5.jpg`, `olculer.svg` | airtecnics.com | Room kartı + galeri |
-| `nuvohla-lift/1..4.jpg`, `olculer.svg` | airtecnics.com | Lift kartı + galeri |
-| `video/hepa-vs-wellisair.mp4` | wellisairpure.com | Karşılaştırma bölümü |
-| `video/kuf.mp4`, `yeni-ev.mp4`, `yurt-odasi.mp4`, `evcil-hayvan.mp4` | wellisairpure.com | Video şeridi (Türkçe altyazı gerekebilir) |
-| `belgeler/nuvohla-katalog.pdf` | airtecnics.com | İndirilebilir katalog |
-| Vimeo 398774021, 443002465 (Wellisair) · 719775683 (Room) · 719782623 (Lift) | airtecnics.com | Ürün sayfası videoları (gömme, tıklanınca yüklenir) |
+| Dosya | Kaynak | İşlem | Nerede |
+|---|---|---|---|
+| `wellisair/hero-urun-mavi.webp` | wellisairpure.com slide1 | Sağdaki İngilizce yazı ve buton kırpıldı | Hero |
+| `wellisair/cgi-orman-hidroksil.webp` | slide2 | Soldaki yazı kutusu kırpıldı | Hero sahne 2, "Doğanın yöntemi" |
+| `wellisair/cgi-salon-hidroksil.webp` | slide3 | Yazı ve buton kırpıldı | Hero sahne 3 |
+| `wellisair/cgi-molekul-parcalama.webp` | slide4 | Yazı kırpıldı | Yedek (laboratuvar) |
+| `wellisair/mutfak.webp`, `aile-mutfak.webp` | slide5, slide7 | Yazı ve buton kırpıldı | Kullanım alanları |
+| `wellisair/kartus-takma.webp` | slide6 | Yazı kırpıldı | Hero sahne 4, abonelik, menü |
+| `wellisair/urun-1..5.webp` | airtecnics.com | WebP | Ürün kartı, menü |
+| `nuvohla-room/1..5.webp`, `olculer.svg` | airtecnics.com | WebP | Ürün kartı, alanlar, kurumsal |
+| `nuvohla-lift/1..4.webp`, `olculer.svg` | airtecnics.com | WebP | Ürün kartı, alanlar, menü |
+| `video/lab-loop.mp4` + poster | wellisairpure.com "Dorm Room" 0–9,5 sn | Yazısız bölüm, köşe filigranları kırpıldı, kesintisiz döngü, 176 KB | Laboratuvar bandı |
+| `video/*.mp4` + `*-kapak.jpg` | wellisairpure.com | 720p, CRF 28; kapaklar yazısız karelerden | Karşılaştırma, video şeridi |
 
-## Kullanılmayacaklar
+## Kullanılmayanlar
 - Müşteri yorum fotoğrafları (ABD'deki gerçek kişiler) ve kurucu videosu.
-- Üzerinde İngilizce yazı olan bilgi kartları, çevirme kartları, butonlar: bunlar Türkçe olarak kodla yeniden yapılır.
-- `_ref-hepa-karsilastirma-ingilizce.webp`: yalnızca referans, sitede kullanılmaz.
+- İngilizce yazılı bilgi kartları, çevirme kartları ve panel görselleri; panel Türkçe olarak SVG ile yeniden çizildi.
 - "Evler için onaylı tek patentli cihaz" gibi ABD'ye özgü iddialar.
+
+## Not
+Videoların içinde İngilizce ekran yazıları var (ör. "HEPA Filter", "Kills up to 99.9%"). Yayından önce Türkçe altyazı ya da üreticiden yazısız ham video istenmeli; "99.9%" iddiası RAPOR kuralına tabidir.

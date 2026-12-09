@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F9FB"/><stop offset=".6" stop-color="#E3F1F6"/><stop offset="1" stop-color="#C9E4EE"/></linearGradient></defs>
-<rect width="1280" height="720" fill="url(#g)"/>
-<rect x="16" y="16" width="1248" height="688" rx="18" fill="none" stroke="#A6D2E2" stroke-width="2" stroke-dasharray="10 10"/>
-<circle cx="1049.6" cy="158.4" r="100.80000000000001" fill="#FFFFFF" opacity=".5"/>
-<circle cx="230.39999999999998" cy="576.0" r="64.8" fill="#FFFFFF" opacity=".45"/>
-<text x="640.0" y="360.0" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#1F5F7A">Video kapağı: Asansörde kullanım</text>
-<text x="640.0" y="408.0" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5E68">YER TUTUCU · 16:9</text>
-</svg>

@@ -1,759 +1,506 @@
 <!DOCTYPE html>
-<html lang="tr" class="no-js">
+<html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wellisair Türkiye — Havayı doğanın yöntemiyle temizleyin</title>
-<meta name="description" content="Wellisair ve Nuvohla biyo-dekontaminasyon cihazları: hidroksil radikalleriyle havayı ve yüzeyleri filtresiz, sessizce arındırır. Türkiye distribütörü Intrafarma.">
-<meta name="theme-color" content="#F0EEE9">
+<title>Wellisair Türkiye · Havayı doğanın yöntemiyle temizler</title>
+<meta name="description" content="Wellisair ve Nuvohla hidroksil cihazları: havayı ve yüzeyleri filtresiz, sessizce arındırır. Türkiye distribütörü Intrafarma.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F0EEE9">
+<meta property="og:title" content="Wellisair Türkiye">
+<meta property="og:description" content="Havayı doğanın yöntemiyle temizler. Filtresiz, sessiz, 3,6 W.">
+<meta property="og:image" content="assets/wellisair/hero-urun-mavi.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23071A26'/%3E%3Ccircle cx='13' cy='15' r='5' fill='%235FE3F0'/%3E%3Ccircle cx='21' cy='20' r='3' fill='%23C9E4EE'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/wellisair/hero-urun-mavi.webp">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-
 <a class="skip" href="#icerik">İçeriğe geç</a>
 
-<!-- ================================================================
-     HEADER
-     ================================================================ -->
-<header class="site-header" id="ust">
-  <div class="wrap header-inner">
-    <a class="logo" href="#ust" aria-label="Wellisair Türkiye ana sayfa">
-      <span class="logo-name">Wellisair <span>Türkiye</span></span>
-      <span class="logo-sub">Distribütör: Intrafarma</span>
+<!-- 1. Duyuru şeridi -->
+<div class="announce" id="announce">
+  <p><span class="mono">TR</span> Türkiye distribütörü Intrafarma güvencesiyle · 2 yıl garanti <em>(örnek)</em> · 14 gün iade</p>
+  <button class="announce__x" type="button" aria-label="Duyuruyu kapat">×</button>
+</div>
+
+<!-- 2. Header -->
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a class="logo" href="#" aria-label="Wellisair Türkiye ana sayfa">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12.5" cy="14" r="4.6" fill="currentColor"/><circle cx="20.5" cy="19.5" r="2.8" fill="currentColor" opacity=".45"/></svg>
+      <span>Wellisair<b>Türkiye</b></span>
     </a>
 
-    <nav class="main-nav" aria-label="Ana menü">
-      <ul class="nav-list">
-        <li class="has-drop">
-          <button class="nav-link drop-toggle" type="button" aria-expanded="false" aria-controls="urunler-menu">
-            Ürünler
-            <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <ul class="dropdown" id="urunler-menu">
-            <li><a href="#wadu-02">Wellisair WADU-02</a></li>
-            <li><a href="#nuvohla-room">Nuvohla Room</a></li>
-            <li><a href="#nuvohla-lift">Nuvohla Lift</a></li>
-            <li><a href="#abonelik">Kartuş ve abonelik</a></li>
-            <li><a href="#urunler">Karşılaştır</a></li>
-          </ul>
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      <ul class="nav__list">
+        <li class="has-mega">
+          <a class="nav__a" href="#urunler" aria-expanded="false">Wellisair</a>
+          <div class="mega">
+            <a class="mega__card" href="#urunler">
+              <img src="assets/wellisair/urun-1.webp" alt="" width="1500" height="943" loading="lazy">
+              <span><b>Wellisair WADU-02</b><small>Ev ve ofis · 30–60 m²</small></span>
+            </a>
+            <a class="mega__card" href="#abonelik">
+              <img src="assets/wellisair/kartus-takma.webp" alt="" width="1800" height="1216" loading="lazy">
+              <span><b>Kartuş ve abonelik</b><small>90 günde bir kapınızda</small></span>
+            </a>
+            <a class="mega__link" href="#panel">Paneli tanıyın →</a>
+          </div>
         </li>
-        <li><a class="nav-link" href="#nasil-calisir">Nasıl çalışır</a></li>
-        <li><a class="nav-link" href="#kullanim-alanlari">Kullanım alanları</a></li>
-        <li><a class="nav-link" href="#kurumsal">Kurumsal</a></li>
-        <li><a class="nav-link" href="#sss">Destek</a></li>
+        <li class="has-mega">
+          <a class="nav__a" href="#urunler" aria-expanded="false">Nuvohla</a>
+          <div class="mega">
+            <a class="mega__card" href="#urunler">
+              <img src="assets/nuvohla-room/1.webp" alt="" width="1500" height="943" loading="lazy">
+              <span><b>Nuvohla Room</b><small>Klinik, ofis, bekleme salonu</small></span>
+            </a>
+            <a class="mega__card" href="#urunler">
+              <img src="assets/nuvohla-lift/1.webp" alt="" width="1500" height="943" loading="lazy">
+              <span><b>Nuvohla Lift</b><small>Asansör ve küçük kapalı alan</small></span>
+            </a>
+            <a class="mega__link" href="#kurumsal">Kurumsal teklif →</a>
+          </div>
+        </li>
+        <li><a class="nav__a" href="#lab">Nasıl çalışır</a></li>
+        <li><a class="nav__a" href="#alanlar">Kullanım alanları</a></li>
+        <li><a class="nav__a" href="#kurumsal">Kurumsal</a></li>
+        <li><a class="nav__a" href="#sss">Destek</a></li>
       </ul>
     </nav>
 
-    <div class="header-tools">
-      <button class="icon-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="arama" aria-label="Ara">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <div class="tools">
+      <button class="ibtn" type="button" aria-label="Ara"><svg viewBox="0 0 24 24" width="21" height="21"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button class="ibtn hide-m" type="button" aria-label="Hesabım"><svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button class="ibtn" id="cartBtn" type="button" aria-label="Sepet" aria-controls="cart" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="21" height="21"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="badge" id="cartCount">0</span>
       </button>
-      <a class="icon-btn" href="#hesap" aria-label="Hesabım">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      </a>
-      <button class="icon-btn cart-btn" type="button" data-cart-open aria-controls="sepet" aria-label="Sepet, 0 ürün">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.8a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <span class="badge" data-cart-count aria-hidden="true">0</span>
-      </button>
-      <button class="icon-btn burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobil-menu" aria-label="Menüyü aç">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="ibtn burger" id="burger" type="button" aria-label="Menüyü aç" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
     </div>
-  </div>
-
-  <div class="search-panel" id="arama" hidden>
-    <form class="wrap search-form" role="search" onsubmit="return false">
-      <label class="visually-hidden" for="arama-input">Sitede ara</label>
-      <input id="arama-input" type="search" placeholder="Ürün, kullanım alanı ya da soru arayın">
-      <button class="btn btn-primary btn-sm" type="submit">Ara</button>
-    </form>
   </div>
 </header>
 
-<!-- Mobil tam ekran menü -->
-<div class="mobile-menu" id="mobil-menu" hidden>
-  <nav aria-label="Mobil menü">
-    <p class="mm-label">Ürünler</p>
-    <ul>
-      <li><a href="#wadu-02">Wellisair WADU-02</a></li>
-      <li><a href="#nuvohla-room">Nuvohla Room</a></li>
-      <li><a href="#nuvohla-lift">Nuvohla Lift</a></li>
-      <li><a href="#abonelik">Kartuş ve abonelik</a></li>
-      <li><a href="#urunler">Karşılaştır</a></li>
-    </ul>
-    <ul class="mm-main">
-      <li><a href="#nasil-calisir">Nasıl çalışır</a></li>
-      <li><a href="#kullanim-alanlari">Kullanım alanları</a></li>
-      <li><a href="#kurumsal">Kurumsal</a></li>
-      <li><a href="#sss">Destek</a></li>
-      <li><a href="#hesap">Hesabım</a></li>
-    </ul>
-  </nav>
-</div>
-
-<!-- Sepet çekmecesi (sahte veri) -->
-<div class="drawer-backdrop" data-cart-close hidden></div>
-<aside class="cart-drawer" id="sepet" role="dialog" aria-modal="true" aria-labelledby="sepet-baslik" aria-hidden="true" tabindex="-1">
-  <div class="drawer-head">
-    <h2 id="sepet-baslik">Sepetiniz</h2>
-    <button class="icon-btn" type="button" data-cart-close aria-label="Sepeti kapat">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <ul class="cart-items" data-cart-items></ul>
-  <p class="cart-empty" data-cart-empty hidden>Sepetiniz şu an boş.</p>
-  <div class="drawer-foot">
-    <div class="cart-total"><span>Ara toplam</span><strong data-cart-total>₺ 0</strong></div>
-    <p class="note">Fiyatlar örnektir; müşteri onayından sonra güncellenecek.</p>
-    <a class="btn btn-primary btn-block" href="#odeme">Ödemeye geç</a>
-  </div>
-</aside>
-
 <main id="icerik">
 
-  <!-- ================================================================
-       2.1 HERO
-       ================================================================ -->
-  <section class="hero" aria-labelledby="hero-baslik">
-    <div class="hero-media">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-             poster="assets/placeholder/hero-poster.svg" aria-hidden="true">
-        <source src="assets/placeholder/hero-loop.mp4" type="video/mp4">
-      </video>
-      <img class="hero-poster" src="assets/placeholder/hero-poster.svg" alt="" width="1920" height="1080">
-    </div>
-    <div class="hero-fade" aria-hidden="true"></div>
-
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Biyo-dekontaminasyon · hava ve yüzey</p>
-        <h1 id="hero-baslik">Havayı filtrelemiyoruz. Doğanın yaptığı gibi temizliyoruz.</h1>
-        <p class="lead">Wellisair, atmosferdeki doğal temizleyici olan hidroksil radikallerini evinizde üretir; havayı ve yüzeyleri filtresiz, sessizce arındırır.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#urunler">Ürünleri incele</a>
-          <a class="btn btn-ghost" href="#nasil-calisir">Nasıl çalışır?</a>
+<!-- 3. Hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="particles" data-tone="light" aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="mono tag-line"><span class="dot"></span>WELLISAIR WADU-02 · HİDROKSİL TEKNOLOJİSİ</p>
+      <h1 id="hero-title">Havayı doğanın yöntemiyle temizler.</h1>
+      <p class="lead">Filtre yok, fan gürültüsü yok. Wellisair, atmosferin kendi temizleyicisi olan hidroksili evinizde üretir; havayı ve yüzeyleri sessizce arındırır.</p>
+      <div class="buy" data-id="wadu" data-name="Wellisair WADU-02" data-price="18900">
+        <p class="buy__price"><b>18.900 ₺</b><span class="chip">örnek</span><small>12 aya varan taksit · ücretsiz kargo</small></p>
+        <div class="buy__row">
+          <button class="btn btn--solid add" type="button">Sepete ekle</button>
+          <a class="tlink" href="#lab">Nasıl çalışır →</a>
         </div>
       </div>
+    </div>
 
-      <ul class="glass-cards" aria-label="Öne çıkan özellikler">
-        <li class="glass"><strong>Filtre yok</strong><span>Kartuşla çalışır</span></li>
-        <li class="glass"><strong>30 dB altı</strong><span>Sessiz çalışma</span></li>
-        <li class="glass"><strong>3,6 W</strong><span>Düşük tüketim</span></li>
+    <div class="hero__stage">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="hero__frame">
+        <figure class="scene is-on" data-scene="0"><img src="assets/wellisair/hero-urun-mavi.webp" alt="Wellisair WADU-02, açık mavi zeminde" width="1400" height="1250"></figure>
+        <figure class="scene" data-scene="1"><img src="assets/wellisair/cgi-orman-hidroksil.webp" alt="Orman ve göl üzerinde süzülen hidroksil molekülleri" width="1800" height="1216" loading="lazy"></figure>
+        <figure class="scene" data-scene="2"><img src="assets/wellisair/cgi-salon-hidroksil.webp" alt="Salonda hidroksil yayan Wellisair cihazı" width="1800" height="1216" loading="lazy"></figure>
+        <figure class="scene" data-scene="3"><img src="assets/wellisair/kartus-takma.webp" alt="Wellisair cihazına kartuş takan bir kişi" width="1800" height="1216" loading="lazy"></figure>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      </div>
+      <ul class="hud" aria-label="Öne çıkan özellikler">
+        <li class="hud__i h1"><span class="mono">SES</span><b>30 dB altı</b></li>
+        <li class="hud__i h2"><span class="mono">GÜÇ</span><b>3,6 W</b></li>
+        <li class="hud__i h3"><span class="mono">FİLTRE</span><b>Yok</b></li>
       </ul>
     </div>
-  </section>
+  </div>
 
-  <!-- ================================================================
-       2.2 NEDEN ÖNEMLİ
-       ================================================================ -->
-  <section class="section why" aria-labelledby="neden-baslik">
-    <div class="wrap why-grid">
-      <div class="why-num reveal">
-        <p class="big-number"><span>Günde yaklaşık</span>
-          <strong><span data-count-to="8000">0</span> litre</strong>
-          <span>hava solunur.</span>
-        </p>
-        <p class="source-note">Yetişkin bir insan için genel kabul gören yaklaşık değer.</p>
-      </div>
-      <div class="why-text reveal">
-        <h2 id="neden-baslik">Zamanımızın çoğu kapalı alanda geçiyor</h2>
-        <p>Ev, ofis, klinik ya da sınıf… Günün büyük bölümünü kapalı alanlarda geçiriyoruz. Bu alanların havası dışarıdakinden daha az yenilenir; pişirme, temizlik ürünleri, mobilya ve nem zamanla havada birikir.</p>
-        <p>Kalıcı kokular, nemli köşelerde küf ve uçucu organik bileşikler (VOC) çoğu zaman fark edilmeden ortamın bir parçası olur. İyi haber şu: havayı düzenli olarak arındırmak, kapalı alanı daha ferah ve rahat bir yer hâline getirmenin sade bir yolu.</p>
-      </div>
+  <div class="wrap">
+    <div class="scenes" role="tablist" aria-label="Sahneler">
+      <button role="tab" aria-selected="true" data-go="0"><span class="mono">01</span>Ürün<i></i></button>
+      <button role="tab" aria-selected="false" data-go="1"><span class="mono">02</span>Doğanın yöntemi<i></i></button>
+      <button role="tab" aria-selected="false" data-go="2"><span class="mono">03</span>Evinizde<i></i></button>
+      <button role="tab" aria-selected="false" data-go="3"><span class="mono">04</span>90 günde bir kartuş<i></i></button>
+      <button class="scenes__pause" type="button" aria-label="Sahne geçişini durdur" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================================================================
-       2.3 NASIL ÇALIŞIR — kaydırmalı 3 adım
-       ================================================================ -->
-  <section class="section hiw" id="nasil-calisir" aria-labelledby="hiw-baslik">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">Nasıl çalışır</p>
-        <h2 id="hiw-baslik">Doğanın temizleme yöntemi, üç adımda</h2>
-        <p>Hidroksil (OH) radikalleri, atmosferin kendini temizlemek için kullandığı doğal moleküllerdir. Wellisair bu süreci kapalı alana taşır.</p>
-      </header>
+<!-- 4. Doğanın yöntemi -->
+<section class="nature" aria-labelledby="nature-title">
+  <div class="nature__img"><img src="assets/wellisair/cgi-orman-hidroksil.webp" alt="" width="1800" height="1216" loading="lazy"></div>
+  <div class="wrap nature__copy">
+    <h2 id="nature-title" class="reveal">Atmosfer her gün kendini temizler. <span>Bunu yapan molekülün adı hidroksil.</span></h2>
+    <p class="reveal">Güneş ışığı ve nem buluştuğunda oluşan hidroksil (OH), havadaki kirleticilerle tepkimeye girip onları parçalar. Bilim insanları ona "atmosferin deterjanı" der. Wellisair bu doğal süreci kapalı alanda, güvenli ve düşük yoğunlukta yeniden üretir.</p>
+  </div>
+</section>
 
-      <div class="hiw-grid">
-        <div class="hiw-stage" aria-hidden="true">
-          <div class="hiw-sticky">
-            <svg class="hiw-svg" data-frame="1" viewBox="0 0 480 480" role="presentation">
-              <defs>
-                <radialGradient id="hiwBg" cx="50%" cy="45%" r="60%">
-                  <stop offset="0" class="st-ice50"/>
-                  <stop offset="1" class="st-ice100"/>
-                </radialGradient>
-                <g id="mOH">
-                  <line x1="0" y1="0" x2="15" y2="-9" style="stroke:var(--ice-300);stroke-width:2.5"/>
-                  <circle r="10" style="fill:var(--air-600)"/>
-                  <circle cx="15" cy="-9" r="6" style="fill:var(--white);stroke:var(--air-600);stroke-width:1.5"/>
-                </g>
-                <g id="mH2O">
-                  <line x1="0" y1="0" x2="-14" y2="-10" style="stroke:var(--ice-300);stroke-width:2.5"/>
-                  <line x1="0" y1="0" x2="14" y2="-10" style="stroke:var(--ice-300);stroke-width:2.5"/>
-                  <circle r="10" style="fill:var(--ice-300)"/>
-                  <circle cx="-14" cy="-10" r="6" style="fill:var(--white);stroke:var(--air-600);stroke-width:1.5"/>
-                  <circle cx="14" cy="-10" r="6" style="fill:var(--white);stroke:var(--air-600);stroke-width:1.5"/>
-                </g>
-                <g id="mO2">
-                  <line x1="-9" y1="0" x2="9" y2="0" style="stroke:var(--ice-300);stroke-width:2.5"/>
-                  <circle cx="-9" r="9" style="fill:var(--ice-300)"/>
-                  <circle cx="9" r="9" style="fill:var(--ice-300)"/>
-                </g>
-              </defs>
+<!-- 5. Laboratuvar: nasıl çalışır -->
+<section class="lab" id="lab" aria-labelledby="lab-title">
+  <div class="lab__band">
+    <video class="lab__video" muted loop playsinline preload="none" poster="assets/video/lab-loop-poster.jpg" aria-hidden="true">
+      <source data-src="assets/video/lab-loop.mp4" type="video/mp4">
+    </video>
+    <div class="lab__shade"></div>
+    <div class="wrap lab__intro">
+      <p class="mono glow-t">LAB · 01 / NASIL ÇALIŞIR</p>
+      <h2 id="lab-title">Filtrelemez. Kaynağa gider.</h2>
+      <p>Filtreli cihazlar havayı içine çekip tutar. Wellisair ise ürettiği molekülleri odaya gönderir; havada ve yüzeylerde kirleticiyi bulup parçalar.</p>
+    </div>
+  </div>
 
-              <rect width="480" height="480" rx="20" fill="url(#hiwBg)"/>
+  <div class="wrap lab__grid">
+    <div class="lab__stage" aria-hidden="true">
+      <canvas class="particles" data-tone="dark"></canvas>
+      <svg class="mol" id="mol" viewBox="0 0 400 400" data-step="1">
+        <defs>
+          <radialGradient id="gO" cx=".35" cy=".3"><stop offset="0" stop-color="#E6FCFF"/><stop offset=".55" stop-color="#5FE3F0"/><stop offset="1" stop-color="#1F7FA6"/></radialGradient>
+          <radialGradient id="gH" cx=".35" cy=".3"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A6D2E2"/></radialGradient>
+          <radialGradient id="gP" cx=".4" cy=".35"><stop offset="0" stop-color="#E9D9C0"/><stop offset="1" stop-color="#8A7A63"/></radialGradient>
+          <filter id="glo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="grid-lines" stroke="#5FE3F0" stroke-opacity=".08">
+          <path d="M0 100H400M0 200H400M0 300H400M100 0V400M200 0V400M300 0V400"/>
+        </g>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#5FE3F0" stroke-opacity=".18" stroke-dasharray="2 6" class="orbit"/>
+        <!-- cihaz -->
+        <g class="m-dev">
+          <rect x="168" y="300" width="64" height="76" rx="14" fill="#0C2636" stroke="#5FE3F0" stroke-opacity=".5"/>
+          <rect x="182" y="312" width="36" height="4" rx="2" fill="#5FE3F0" filter="url(#glo)"/>
+        </g>
+        <!-- OH molekülleri -->
+        <g class="m-oh">
+          <g class="oh" style="--x:-100px;--y:-170px;--d:0s"><line x1="200" y1="290" x2="214" y2="278" stroke="#5FE3F0" stroke-width="2"/><circle cx="200" cy="290" r="13" fill="url(#gO)" filter="url(#glo)"/><circle cx="214" cy="278" r="7" fill="url(#gH)"/></g>
+          <g class="oh" style="--x:10px;--y:-215px;--d:.12s"><line x1="200" y1="290" x2="214" y2="278" stroke="#5FE3F0" stroke-width="2"/><circle cx="200" cy="290" r="13" fill="url(#gO)" filter="url(#glo)"/><circle cx="214" cy="278" r="7" fill="url(#gH)"/></g>
+          <g class="oh" style="--x:96px;--y:-158px;--d:.24s"><line x1="200" y1="290" x2="214" y2="278" stroke="#5FE3F0" stroke-width="2"/><circle cx="200" cy="290" r="13" fill="url(#gO)" filter="url(#glo)"/><circle cx="214" cy="278" r="7" fill="url(#gH)"/></g>
+          <g class="oh" style="--x:-140px;--y:-70px;--d:.36s"><line x1="200" y1="290" x2="214" y2="278" stroke="#5FE3F0" stroke-width="2"/><circle cx="200" cy="290" r="13" fill="url(#gO)" filter="url(#glo)"/><circle cx="214" cy="278" r="7" fill="url(#gH)"/></g>
+          <g class="oh" style="--x:130px;--y:-60px;--d:.48s"><line x1="200" y1="290" x2="214" y2="278" stroke="#5FE3F0" stroke-width="2"/><circle cx="200" cy="290" r="13" fill="url(#gO)" filter="url(#glo)"/><circle cx="214" cy="278" r="7" fill="url(#gH)"/></g>
+        </g>
+        <!-- kirletici -->
+        <g class="m-pol">
+          <circle class="pp" cx="300" cy="104" r="20" fill="url(#gP)"/>
+          <circle class="pp" cx="322" cy="90" r="9" fill="url(#gP)"/>
+          <circle class="pp" cx="282" cy="84" r="8" fill="url(#gP)"/>
+          <circle class="pp" cx="316" cy="126" r="7" fill="url(#gP)"/>
+          <text x="300" y="160" text-anchor="middle" class="m-lbl">KİRLETİCİ</text>
+        </g>
+        <!-- sonuç -->
+        <g class="m-res">
+          <circle cx="300" cy="104" r="5" fill="#C9E4EE"/><circle cx="318" cy="88" r="4" fill="#C9E4EE"/><circle cx="284" cy="92" r="3.5" fill="#C9E4EE"/><circle cx="308" cy="126" r="4" fill="#C9E4EE"/>
+          <text x="300" y="160" text-anchor="middle" class="m-lbl m-lbl--glow">H₂O + O₂</text>
+        </g>
+      </svg>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <p class="mono lab__step-ind" id="stepInd">ADIM 01 / 03</p>
+    </div>
 
-              <!-- Kare 1 — Üret -->
-              <g class="frame f1">
-                <g class="device">
-                  <rect x="190" y="250" width="100" height="150" rx="22" class="dev-body"/>
-                  <rect x="208" y="268" width="64" height="10" rx="5" class="dev-vent"/>
-                  <rect x="216" y="320" width="48" height="58" rx="10" class="dev-cart"/>
-                  <text x="240" y="355" text-anchor="middle" class="dev-label">kartuş</text>
-                </g>
-                <!-- nem: H2O cihaza doğru -->
-                <use href="#mH2O" class="drift-in d1" x="80" y="360"/>
-                <use href="#mH2O" class="drift-in d2" x="400" y="380"/>
-                <use href="#mH2O" class="drift-in d3" x="110" y="250"/>
-                <!-- üretilen OH yukarı yükselir -->
-                <use href="#mOH" class="rise r1" x="224" y="230"/>
-                <use href="#mOH" class="rise r2" x="256" y="230"/>
-                <use href="#mOH" class="rise r3" x="240" y="230"/>
-                <use href="#mOH" class="rise r4" x="232" y="230"/>
-                <text x="240" y="440" text-anchor="middle" class="cap">nem + doğal çözelti → OH</text>
-              </g>
+    <ol class="lab__steps">
+      <li class="lstep is-on" data-step="1">
+        <span class="mono glow-t">01 · ÜRET</span>
+        <h3>Kartuştan ve havadaki nemden hidroksil üretir.</h3>
+        <p>Kartuştaki doğal çözelti havadaki nemle buluşur ve OH radikalleri oluşur. UV lamba, ozon jeneratörü ya da filtre yoktur; cihaz yalnızca 3,6 W harcar.</p>
+      </li>
+      <li class="lstep" data-step="2">
+        <span class="mono glow-t">02 · YAYIL</span>
+        <h3>Moleküller odaya yayılır, yüzeylere ulaşır.</h3>
+        <p>Havanın cihaza gelmesini beklemez. Sessiz bir fan, molekülleri odanın her köşesine, masaya, kapı koluna, oyuncağa kadar taşır.</p>
+      </li>
+      <li class="lstep" data-step="3">
+        <span class="mono glow-t">03 · PARÇALA</span>
+        <h3>Kirleticinin hidrojenini koparır, geriye su buharı kalır.</h3>
+        <p>OH, mikroorganizmaların, kokuların ve uçucu organik bileşiklerin yapısındaki hidrojeni alarak onları parçalar. Tepkimenin sonunda su buharı ve oksijen kalır. <span class="rapor">RAPOR</span></p>
+      </li>
+    </ol>
+  </div>
 
-              <!-- Kare 2 — Yayıl -->
-              <g class="frame f2">
-                <path d="M40 400 H440" class="room-line"/>
-                <rect x="300" y="340" width="110" height="60" rx="8" class="surface"/>
-                <text x="355" y="375" text-anchor="middle" class="dev-label">yüzey</text>
-                <rect x="60" y="330" width="44" height="70" rx="12" class="dev-body"/>
-                <g class="paths">
-                  <path d="M82 330 C 120 200, 220 140, 330 120" class="trail"/>
-                  <path d="M82 330 C 160 260, 260 260, 360 330" class="trail"/>
-                  <path d="M82 330 C 100 220, 120 150, 140 90" class="trail"/>
-                </g>
-                <use href="#mOH" class="float a1" x="150" y="210"/>
-                <use href="#mOH" class="float a2" x="250" y="150"/>
-                <use href="#mOH" class="float a3" x="350" y="110"/>
-                <use href="#mOH" class="float a4" x="210" y="280"/>
-                <use href="#mOH" class="float a5" x="320" y="250"/>
-                <use href="#mOH" class="float a6" x="130" y="110"/>
-                <use href="#mOH" class="float a7" x="380" y="320"/>
-                <use href="#mOH" class="float a8" x="270" y="330"/>
-                <text x="240" y="440" text-anchor="middle" class="cap">havada ve yüzeylerde dolaşır</text>
-              </g>
+  <div class="wrap">
+    <p class="mono lab__data"><span>OH· ÖMRÜ: SANİYELER</span><span>KALINTI: H₂O + O₂</span><span>O₃ &lt; 0,05 PPM <em class="rapor rapor--dark">RAPOR</em></span><span>H₂O₂ &lt; 1 PPM</span></p>
+  </div>
+</section>
 
-              <!-- Kare 3 — Parçala -->
-              <g class="frame f3">
-                <g class="pollutant">
-                  <path class="poll-body" d="M240 170 l14 22 26 -6 -4 26 24 12 -22 16 10 24 -26 -2 -8 26 -14 -22 -22 16 -4 -26 -26 -6 18 -20 -16 -22 26 -4 2 -26 z"/>
-                  <circle cx="232" cy="222" r="5" class="poll-dot"/>
-                  <circle cx="252" cy="240" r="4" class="poll-dot"/>
-                </g>
-                <g class="shards">
-                  <path class="shard s1" d="M240 230 l10 -6 4 12 z"/>
-                  <path class="shard s2" d="M240 230 l-12 -4 2 12 z"/>
-                  <path class="shard s3" d="M240 230 l6 12 -12 2 z"/>
-                  <path class="shard s4" d="M240 230 l14 4 -8 10 z"/>
-                </g>
-                <use href="#mOH" class="approach p1" x="80" y="140"/>
-                <use href="#mOH" class="approach p2" x="400" y="320"/>
-                <use href="#mH2O" class="emerge e1" x="150" y="330"/>
-                <use href="#mO2" class="emerge e2" x="340" y="140"/>
-                <use href="#mH2O" class="emerge e3" x="330" y="350"/>
-                <text x="240" y="440" text-anchor="middle" class="cap">geriye su buharı ve oksijen kalır</text>
-              </g>
-            </svg>
-            <ol class="hiw-dots">
-              <li class="is-on">1</li><li>2</li><li>3</li>
-            </ol>
+<!-- 6. Filtre ile hidroksil -->
+<section class="vs sec" aria-labelledby="vs-title">
+  <div class="wrap vs__grid">
+    <div class="vs__media reveal">
+      <button class="vplay" type="button" data-video="assets/video/hepa-vs-wellisair.mp4" data-title="Filtreli cihaz ile Wellisair">
+        <img src="assets/video/hepa-vs-wellisair-kapak.jpg" alt="" width="960" height="540" loading="lazy">
+        <span class="vplay__btn" aria-hidden="true"></span>
+        <span class="vplay__t"><b>Filtreli cihaz ile Wellisair</b><small class="mono">0:30 · İNGİLİZCE EKRAN YAZISI</small></span>
+      </button>
+    </div>
+    <div class="vs__copy">
+      <h2 id="vs-title" class="reveal">Filtre havayı yakalar. Hidroksil kaynağa gider.</h2>
+      <dl class="vs__list reveal">
+        <div><dt class="mono">ÇALIŞMA</dt><dd><s>Havayı içine çeker, filtrede tutar</s><b>Havaya ve yüzeylere kendisi gider</b></dd></div>
+        <div><dt class="mono">YÜZEY</dt><dd><s>Etkilemez</s><b>Etki eder <span class="rapor">RAPOR</span></b></dd></div>
+        <div><dt class="mono">BAKIM</dt><dd><s>Düzenli filtre değişimi</s><b>Filtre yok, 90 günde bir kartuş</b></dd></div>
+        <div><dt class="mono">SES</dt><dd><s>Fan hızıyla artar</s><b>30 dB altı</b></dd></div>
+      </dl>
+      <p class="vs__note">Filtreli bir cihazınız varsa kaldırmanız gerekmez; ikisi birbirini tamamlar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Kanıt -->
+<section class="proof" aria-label="Test değerleri">
+  <div class="wrap">
+    <ul class="proof__list">
+      <li class="reveal"><span class="mono">AZALMA</span><b>%<span class="count" data-to="99.9" data-dec="1">0</span></b><p>laboratuvar testlerinde mikroorganizma ve kokuda <span class="rapor">RAPOR</span></p></li>
+      <li class="reveal"><span class="mono">OZON</span><b>&lt;0,05<small>ppm</small></b><p>bağımsız testte, iş sağlığı sınırlarının altında <span class="rapor">RAPOR</span></p></li>
+      <li class="reveal"><span class="mono">TÜKETİM</span><b>3,6<small>W</small></b><p>7/24 çalışmaya uygun, bir LED ampulden az</p></li>
+      <li class="reveal"><span class="mono">KARTUŞ</span><b><span class="count" data-to="90">0</span><small>gün</small></b><p>filtre değişimi yok, yalnızca kartuş</p></li>
+    </ul>
+    <a class="tlink proof__link" href="#raporlar">Test raporlarını inceleyin →</a>
+  </div>
+</section>
+
+<!-- 8. Ürünler -->
+<section class="products sec" id="urunler" aria-labelledby="pr-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="pr-title">Evden asansöre, aynı teknoloji.</h2>
+      <p>Üç cihaz da hidroksil üretir; farkları kullanıldıkları alanda ve montaj şeklinde.</p>
+    </div>
+    <div class="pgrid">
+      <article class="pc pc--lead reveal" data-id="wadu" data-name="Wellisair WADU-02" data-price="18900">
+        <div class="pc__img"><img src="assets/wellisair/urun-1.webp" alt="Wellisair WADU-02, önden" width="1500" height="943" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
+        <div class="pc__body">
+          <p class="mono pc__for">EV · OFİS · 30–60 m²</p>
+          <h3>Wellisair WADU-02</h3>
+          <p>Masa üstünde ya da zeminde durur, prize takılır, çalışır. Panelindeki VOC göstergesi odanın hava durumunu renkle anlatır.</p>
+          <div class="pc__foot">
+            <p class="buy__price"><b>18.900 ₺</b><span class="chip">örnek</span></p>
+            <button class="btn btn--solid add" type="button">Sepete ekle</button>
           </div>
         </div>
-
-        <ol class="hiw-steps">
-          <li class="hiw-step is-active" data-step="1">
-            <span class="step-no">01</span>
-            <h3>Üret</h3>
-            <p>Cihaz, kartuştaki doğal çözeltiden ve havadaki nemden hidroksil (OH) radikalleri üretir.</p>
-            <div class="hiw-static" data-static="1"></div>
-          </li>
-          <li class="hiw-step" data-step="2">
-            <span class="step-no">02</span>
-            <h3>Yayıl</h3>
-            <p>OH molekülleri odaya yayılır; havada ve yüzeylerde dolaşır.</p>
-            <div class="hiw-static" data-static="2"></div>
-          </li>
-          <li class="hiw-step" data-step="3">
-            <span class="step-no">03</span>
-            <h3>Parçala</h3>
-            <p>Mikroorganizmaların ve kötü kokuların yapısındaki hidrojeni koparır; geriye su buharı ve oksijen kalır. <span class="rapor">[RAPOR]</span></p>
-            <div class="hiw-static" data-static="3"></div>
-          </li>
-        </ol>
-      </div>
+      </article>
+      <article class="pc reveal" data-id="room" data-name="Nuvohla Room" data-price="24900">
+        <div class="pc__img"><img src="assets/nuvohla-room/1.webp" alt="Nuvohla Room, ayaklı stand üzerinde" width="1500" height="943" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
+        <div class="pc__body">
+          <p class="mono pc__for">KLİNİK · OFİS · BEKLEME SALONU</p>
+          <h3>Nuvohla Room</h3>
+          <p>Duvara monte edilir ya da standında durur. 7/24 sessiz çalışır.</p>
+          <div class="pc__foot">
+            <p class="buy__price"><b>24.900 ₺</b><span class="chip">örnek</span></p>
+            <button class="btn btn--solid add" type="button">Sepete ekle</button>
+          </div>
+        </div>
+      </article>
+      <article class="pc reveal">
+        <div class="pc__img"><img src="assets/nuvohla-lift/1.webp" alt="Nuvohla Lift, asansör kabini için" width="1500" height="943" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
+        <div class="pc__body">
+          <p class="mono pc__for">ASANSÖR · 12 V</p>
+          <h3>Nuvohla Lift</h3>
+          <p>Kabin tavanına ya da duvarına takılır; asansör kumandasına alarm çıkışı verir.</p>
+          <div class="pc__foot">
+            <p class="buy__price"><b class="quote">Projeye göre</b></p>
+            <a class="btn btn--line" href="#kurumsal">Teklif al</a>
+          </div>
+        </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================================================================
-       2.4 FİLTRE İLE HİDROKSİL
-       ================================================================ -->
-  <section class="section compare" id="karsilastirma" aria-labelledby="kars-baslik">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">Farkı nerede?</p>
-        <h2 id="kars-baslik">Filtre ile hidroksil</h2>
-        <p>İki yaklaşım da havayı iyileştirmeyi amaçlar; çalışma biçimleri ise farklıdır.</p>
-      </header>
-
-      <div class="table-wrap reveal">
-        <table class="compare-table">
-          <caption class="visually-hidden">Filtreli temizleyici ile Wellisair karşılaştırması</caption>
-          <thead>
-            <tr>
-              <th scope="col"><span class="visually-hidden">Özellik</span></th>
-              <th scope="col">Filtreli temizleyici</th>
-              <th scope="col" class="is-us">Wellisair (hidroksil)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Çalışma şekli</th>
-              <td>Havayı içine çeker, filtreden geçirir</td>
-              <td class="is-us">Havaya ve yüzeye gider</td>
-            </tr>
-            <tr>
-              <th scope="row">Yüzeyler</th>
-              <td>Etkilemez</td>
-              <td class="is-us">Etki eder <span class="rapor">[RAPOR]</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Filtre değişimi</th>
-              <td>Gerekir</td>
-              <td class="is-us">Yok; 3 ayda bir kartuş</td>
-            </tr>
-            <tr>
-              <th scope="row">Ses</th>
-              <td>Fan hızına göre değişir</td>
-              <td class="is-us">30 dB altı</td>
-            </tr>
-            <tr>
-              <th scope="row">Enerji</th>
-              <td>Fan gücüne göre değişir</td>
-              <td class="is-us">3,6 W</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================
-       2.5 KANIT ŞERİDİ
-       ================================================================ -->
-  <section class="section proof" aria-labelledby="kanit-baslik">
-    <div class="wrap">
-      <h2 id="kanit-baslik" class="visually-hidden">Ölçülen değerler</h2>
-      <ul class="proof-grid">
-        <li class="reveal"><strong>%99,9</strong><span>azalma <span class="rapor">[RAPOR]</span></span><small>Laboratuvar koşullarında, varan oranda</small></li>
-        <li class="reveal"><strong>&lt; 0,05 ppm</strong><span>ozon <span class="rapor">[RAPOR]</span></span><small>Bağımsız test, Airtècnics</small></li>
-        <li class="reveal"><strong>3,6 W</strong><span>tüketim</span><small>Gün boyu düşük enerji</small></li>
-        <li class="reveal"><strong>3 ay</strong><span>kartuş ömrü</span><small>Yaklaşık; filtre yok</small></li>
-      </ul>
-      <div class="proof-foot reveal">
-        <a class="link-arrow" href="#raporlar">Test raporlarını inceleyin</a>
-        <p>Tüm değerler bağımsız laboratuvar testlerine dayanır.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================
-       2.6 ÜRÜNLER
-       ================================================================ -->
-  <section class="section products" id="urunler" aria-labelledby="urun-baslik">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">Ürünler</p>
-        <h2 id="urun-baslik">Alanınıza uygun cihazı seçin</h2>
-      </header>
-
-      <div class="product-grid">
-        <article class="product-card reveal" id="wadu-02">
-          <img src="assets/placeholder/wadu-02.svg" alt="Wellisair WADU-02 ön görünüş (yer tutucu)" width="800" height="1000" loading="lazy">
-          <div class="pc-body">
-            <h3>Wellisair WADU-02</h3>
-            <p class="pc-for">Ev ve ofis için</p>
-            <ul class="ticks">
-              <li>Filtresiz, kartuşla çalışır</li>
-              <li>30 dB altı, sessiz çalışma</li>
-              <li>3,6 W düşük tüketim</li>
-            </ul>
-            <p class="price">₺ 9.900 <span class="tag">örnek</span></p>
-            <div class="pc-actions">
-              <button class="btn btn-primary" type="button" data-add-to-cart data-id="wadu-02" data-name="Wellisair WADU-02" data-price="9900">Sepete ekle</button>
-              <a class="btn btn-ghost" href="#wadu-02">İncele</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card reveal" id="nuvohla-room">
-          <img src="assets/placeholder/nuvohla-room.svg" alt="Nuvohla Room ön görünüş (yer tutucu)" width="800" height="1000" loading="lazy">
-          <div class="pc-body">
-            <h3>Nuvohla Room</h3>
-            <p class="pc-for">Klinik ve oda ölçeğindeki alanlar için</p>
-            <ul class="ticks">
-              <li>Hava ve yüzeylere yönelik çalışır <span class="rapor">[RAPOR]</span></li>
-              <li>Filtresiz, kartuşla çalışır</li>
-              <li>Muayene ve bekleme odalarına uygun</li>
-            </ul>
-            <p class="price">₺ 24.900 <span class="tag">örnek</span></p>
-            <div class="pc-actions">
-              <button class="btn btn-primary" type="button" data-add-to-cart data-id="nuvohla-room" data-name="Nuvohla Room" data-price="24900">Sepete ekle</button>
-              <a class="btn btn-ghost" href="#nuvohla-room">İncele</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card reveal" id="nuvohla-lift">
-          <img src="assets/placeholder/nuvohla-lift.svg" alt="Nuvohla Lift ön görünüş (yer tutucu)" width="800" height="1000" loading="lazy">
-          <div class="pc-body">
-            <h3>Nuvohla Lift</h3>
-            <p class="pc-for">Asansör ve küçük kapalı alanlar için</p>
-            <ul class="ticks">
-              <li>Asansör kabinine göre tasarlandı</li>
-              <li>Filtresiz, kartuşla çalışır</li>
-              <li>Kurumsal kurulum ve bakım</li>
-            </ul>
-            <p class="price">Kurumsal fiyat <span class="tag">teklifle</span></p>
-            <div class="pc-actions">
-              <a class="btn btn-primary" href="#kurumsal" data-quote="Nuvohla Lift">Teklif al</a>
-              <a class="btn btn-ghost" href="#nuvohla-lift">İncele</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================
-       2.7 KULLANIM ALANLARI
-       ================================================================ -->
-  <section class="section uses" id="kullanim-alanlari" aria-labelledby="alan-baslik">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">Kullanım alanları</p>
-        <h2 id="alan-baslik">Havanın önemli olduğu her yerde</h2>
-        <p>Karta gelin ya da dokunun; o alan için önerimizi görün.</p>
-      </header>
-
-      <ul class="flip-grid">
-        <li class="flip reveal" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z"/><path d="M19 41V29h10v12"/></svg>
-              <h3>Ev</h3>
-            </div>
-            <div class="flip-back">
-              <p>Mutfak kokuları, nemli banyolar ve yatak odaları için sessiz, filtresiz bir çözüm. Gece boyunca fark edilmeden çalışır.</p>
-              <a href="#wadu-02">Önerilen: WADU-02</a>
-            </div>
-          </div>
-        </li>
-        <li class="flip reveal" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M24 17v16M16 25h16"/></svg>
-              <h3>Klinik ve muayenehane</h3>
-            </div>
-            <div class="flip-back">
-              <p>Muayene ve bekleme odalarında hava ile yüzeyleri birlikte hedefler. Hasta dolaşımı yoğun alanlar için tasarlandı.</p>
-              <a href="#nuvohla-room">Önerilen: Nuvohla Room</a>
-            </div>
-          </div>
-        </li>
-        <li class="flip reveal" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="17" r="4"/><circle cx="24" cy="12" r="4"/><circle cx="33" cy="17" r="4"/><path d="M14 34c0-6 4.5-11 10-11s10 5 10 11c0 4-4 5-10 5s-10-1-10-5Z"/></svg>
-              <h3>Veteriner</h3>
-            </div>
-            <div class="flip-back">
-              <p>Hayvan kokularının yoğun olduğu muayene ve bekleme alanlarında havayı tazeler. Filtre değişimi gerektirmez.</p>
-              <a href="#nuvohla-room">Önerilen: Nuvohla Room</a>
-            </div>
-          </div>
-        </li>
-        <li class="flip reveal" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="34" height="22" rx="3"/><path d="M18 40h12M24 34v6"/></svg>
-              <h3>Ofis ve okul</h3>
-            </div>
-            <div class="flip-back">
-              <p>Toplantı odaları ve sınıflar gibi kalabalık alanlarda sessizce çalışır; dikkat dağıtmaz. Çoklu cihaz için teklif alın.</p>
-              <a href="#kurumsal">Önerilen: kurumsal teklif</a>
-            </div>
-          </div>
-        </li>
-        <li class="flip reveal" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8v12a4 4 0 0 1-8 0V8M12 8v32"/><path d="M34 40V8c-5 2-7 8-7 14h7"/></svg>
-              <h3>Restoran ve otel</h3>
-            </div>
-            <div class="flip-back">
-              <p>Oda devirlerinde ve yemek alanlarında kalıcı kokulara karşı sessiz bir destek. Misafir deneyimini bozmaz.</p>
-              <a href="#wadu-02">Önerilen: WADU-02</a>
-            </div>
-          </div>
-        </li>
-        <li class="flip reveal" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="3"/><path d="M24 6v36M17 20l-3 3 3 3M31 20l3 3-3 3"/></svg>
-              <h3>Asansör</h3>
-            </div>
-            <div class="flip-back">
-              <p>Küçük, kapalı ve sürekli kullanılan kabinler için tasarlandı. Kurulum ve bakım kurumsal hizmetle yapılır.</p>
-              <a href="#nuvohla-lift">Önerilen: Nuvohla Lift</a>
-            </div>
-          </div>
-        </li>
+<!-- 9. Paneli tanıyın -->
+<section class="panel-sec sec" id="panel" aria-labelledby="panel-title">
+  <div class="wrap panel__grid">
+    <div class="panel__copy reveal">
+      <h2 id="panel-title">Paneli tanıyın.</h2>
+      <p>Cihaz size ne yaptığını ışıklarla anlatır. Bir simgenin üzerine gelin ya da dokunun.</p>
+      <ul class="pkeys" role="list">
+        <li><button type="button" data-k="power" aria-pressed="false"><span class="mono">01</span>Güç<small>Açın ve açık bırakın; cihaz kesintisiz çalışır.</small></button></li>
+        <li><button type="button" data-k="fan" aria-pressed="false"><span class="mono">02</span>Fan<small>Yanıyorsa molekülleri dağıtan sessiz fan çalışıyor.</small></button></li>
+        <li><button type="button" data-k="voc" aria-pressed="true"><span class="mono">03</span>VOC göstergesi<small>Mavi iyi, turuncu normalin biraz üstü, kırmızı yüksek.</small></button></li>
+        <li><button type="button" data-k="night" aria-pressed="false"><span class="mono">04</span>Gece modu<small>Yatak odası için panel ışıklarını söndürür.</small></button></li>
+        <li><button type="button" data-k="soon" aria-pressed="false"><span class="mono">05</span>Kartuş bitmek üzere<small>Yaklaşık 10 gününüz kaldı.</small></button></li>
+        <li><button type="button" data-k="change" aria-pressed="false"><span class="mono">06</span>Kartuşu değiştirin<small>Kartuş bitti; yenisi takılınca cihaz çalışmaya devam eder.</small></button></li>
       </ul>
     </div>
-  </section>
-
-  <!-- ================================================================
-       2.8 KARTUŞ ABONELİĞİ
-       ================================================================ -->
-  <section class="section sub" id="abonelik" aria-labelledby="abone-baslik">
-    <div class="wrap sub-grid">
-      <div class="sub-media reveal">
-        <img src="assets/placeholder/kartus.svg" alt="Wellisair kartuşu (yer tutucu)" width="800" height="800" loading="lazy">
-      </div>
-      <div class="sub-copy reveal">
-        <p class="eyebrow">Kartuş ve abonelik</p>
-        <h2 id="abone-baslik">Kartuşunuz 3 ayda bir kapınızda.</h2>
-        <p>Kartuş yaklaşık 3 ay dayanır. Aboneliği seçin, değişim zamanını biz hatırlayalım.</p>
-
-        <fieldset class="toggle" data-sub-toggle>
-          <legend class="visually-hidden">Satın alma şekli</legend>
-          <label><input type="radio" name="alim" value="tek"> <span>Tek alım</span></label>
-          <label><input type="radio" name="alim" value="abone" checked> <span>Abonelik <em>%10 indirim · örnek</em></span></label>
-        </fieldset>
-
-        <p class="price price-lg"><span data-sub-price>₺ 1.161</span> <span class="tag">örnek</span> <span class="per" data-sub-per>/ 3 ay</span></p>
-
-        <ul class="ticks">
-          <li>İstediğiniz zaman iptal</li>
-          <li>Ücretsiz kargo (örnek)</li>
-          <li>Değişim zamanı gelmeden hatırlatma</li>
-        </ul>
-        <button class="btn btn-primary" type="button" data-add-sub>Sepete ekle</button>
-      </div>
+    <div class="panel__view reveal" aria-hidden="true">
+      <svg class="pnl" id="pnl" viewBox="0 0 520 360" data-k="voc">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3F1F6"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123447"/><stop offset="1" stop-color="#071A26"/></linearGradient>
+          <filter id="g2" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M40 360V120Q40 40 140 40H380Q480 40 480 120V360Z" fill="url(#body)" stroke="#C9E4EE" stroke-width="2"/>
+        <rect x="110" y="70" width="300" height="64" rx="14" fill="url(#glass)"/>
+        <g class="ic" data-k="power" transform="translate(146 102)"><circle r="16" class="halo"/><path d="M0-8V0M-6-5A8 8 0 1 0 6-5" fill="none" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="ic" data-k="fan" transform="translate(192 102)"><circle r="16" class="halo"/><path d="M0 0C-2-8 4-10 6-6S2 0 0 0ZM0 0C8-2 10 4 6 6S0 2 0 0ZM0 0C2 8-4 10-6 6S-2 0 0 0ZM0 0C-8 2-10-4-6-6S0-2 0 0Z" stroke-width="1.4"/></g>
+        <g class="ic" data-k="voc" transform="translate(250 102)"><circle r="22" class="halo"/><rect x="-14" y="-3" width="28" height="6" rx="3" class="fill"/></g>
+        <g class="ic" data-k="night" transform="translate(304 102)"><circle r="16" class="halo"/><path d="M3-8A8 8 0 1 0 8 3 6 6 0 0 1 3-8Z" fill="none" stroke-width="1.8"/></g>
+        <g class="ic" data-k="soon" transform="translate(346 102)"><circle r="16" class="halo"/><circle r="8" fill="none" stroke-width="1.8"/><path d="M0-4V0L3 2" fill="none" stroke-width="1.8" stroke-linecap="round"/></g>
+        <g class="ic" data-k="change" transform="translate(384 102)"><circle r="16" class="halo"/><path d="M0-8 8 6H-8Z" fill="none" stroke-width="1.8" stroke-linejoin="round"/><path d="M0-2V2" stroke-width="1.8"/></g>
+        <rect class="vocbar" x="200" y="170" width="120" height="6" rx="3"/>
+        <text x="260" y="220" text-anchor="middle" class="pnl__lbl" id="pnlLbl">VOC · İYİ</text>
+      </svg>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================================================================
-       2.9 KURUMSAL
-       ================================================================ -->
-  <section class="section corporate" id="kurumsal" aria-labelledby="kurum-baslik">
-    <div class="wrap corp-grid">
-      <div class="corp-copy reveal">
-        <p class="eyebrow">Kurumsal</p>
-        <h2 id="kurum-baslik">Klinik, ofis ya da okulunuz için çoklu cihaz teklifi.</h2>
-        <p>Alanınızı ve ihtiyacınızı paylaşın; uygun cihaz sayısını ve kurulum planını birlikte belirleyelim. Asansörler için Nuvohla Lift teklifleri de bu formdan alınır.</p>
-      </div>
-
-      <form class="corp-form reveal" data-corp-form novalidate>
-        <div class="field">
-          <label for="f-ad">Ad soyad</label>
-          <input id="f-ad" name="ad" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-kurum">Kurum</label>
-          <input id="f-kurum" name="kurum" type="text" autocomplete="organization" required>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-alan">Alan (m²)</label>
-            <input id="f-alan" name="alan" type="number" min="1" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="f-adet">Cihaz adedi</label>
-            <input id="f-adet" name="adet" type="number" min="1" inputmode="numeric">
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-iletisim">Telefon ya da e-posta</label>
-          <input id="f-iletisim" name="iletisim" type="text" autocomplete="email" required>
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">Teklif iste</button>
-        <p class="form-msg" data-form-msg role="status" aria-live="polite"></p>
-      </form>
+<!-- 10. Kullanım alanları -->
+<section class="areas sec" id="alanlar" aria-labelledby="areas-title">
+  <div class="wrap areas__head">
+    <div class="reveal">
+      <h2 id="areas-title">Havanın paylaşıldığı her yerde.</h2>
+      <p>Mutfaktan asansör kabinine; alanınızı seçin, size uygun cihazı görün.</p>
     </div>
-  </section>
-
-  <!-- ================================================================
-       2.10 VİDEOLAR
-       ================================================================ -->
-  <section class="section videos" id="videolar" aria-labelledby="video-baslik">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">Videolar</p>
-        <h2 id="video-baslik">Yakından görün</h2>
-      </header>
-      <ul class="video-grid">
-        <li class="reveal">
-          <div class="video-card" data-embed="">
-            <button type="button" class="video-cover" aria-label="Videoyu oynat: Nasıl çalışır">
-              <img src="assets/placeholder/video-nasil-calisir.svg" alt="" width="1280" height="720" loading="lazy">
-              <span class="play" aria-hidden="true"></span>
-            </button>
-          </div>
-          <h3>Nasıl çalışır</h3>
-        </li>
-        <li class="reveal">
-          <div class="video-card" data-embed="">
-            <button type="button" class="video-cover" aria-label="Videoyu oynat: Klinikte kullanım">
-              <img src="assets/placeholder/video-klinik.svg" alt="" width="1280" height="720" loading="lazy">
-              <span class="play" aria-hidden="true"></span>
-            </button>
-          </div>
-          <h3>Klinikte kullanım</h3>
-        </li>
-        <li class="reveal">
-          <div class="video-card" data-embed="">
-            <button type="button" class="video-cover" aria-label="Videoyu oynat: Asansörde kullanım">
-              <img src="assets/placeholder/video-asansor.svg" alt="" width="1280" height="720" loading="lazy">
-              <span class="play" aria-hidden="true"></span>
-            </button>
-          </div>
-          <h3>Asansörde kullanım</h3>
-        </li>
-        <li class="reveal">
-          <div class="video-card" data-embed="">
-            <button type="button" class="video-cover" aria-label="Videoyu oynat: Kartuş değişimi">
-              <img src="assets/placeholder/video-kartus.svg" alt="" width="1280" height="720" loading="lazy">
-              <span class="play" aria-hidden="true"></span>
-            </button>
-          </div>
-          <h3>Kartuş değişimi</h3>
-        </li>
-      </ul>
+    <div class="areas__nav">
+      <button class="ibtn ibtn--line" type="button" data-dir="-1" aria-label="Önceki"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M14 6 8 12l6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button class="ibtn ibtn--line" type="button" data-dir="1" aria-label="Sonraki"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
-  </section>
+  </div>
+  <ul class="strip" id="strip">
+    <li class="ac"><img src="assets/wellisair/aile-mutfak.webp" alt="Mutfakta oynayan köpek ve yanında Wellisair" width="1800" height="1216" loading="lazy"><div class="ac__t"><span class="mono">EV · AİLE</span><h3>Çocuk, evcil hayvan, yemek kokusu</h3><a href="#urunler">Önerilen: WADU-02 →</a></div></li>
+    <li class="ac"><img src="assets/wellisair/mutfak.webp" alt="Aydınlık mutfakta Wellisair" width="1800" height="1216" loading="lazy"><div class="ac__t"><span class="mono">MUTFAK · VOC</span><h3>Pişirme ve temizlik ürünlerinden kalan bileşikler</h3><a href="#urunler">Önerilen: WADU-02 →</a></div></li>
+    <li class="ac"><img src="assets/video/kuf-kapak.jpg" alt="Wellisair cihazı, koyu zeminde" width="960" height="540" loading="lazy"><div class="ac__t"><span class="mono">KÜF · NEM</span><h3>Banyo, bodrum, nemli köşeler</h3><a href="#urunler">Önerilen: WADU-02 →</a></div></li>
+    <li class="ac"><img src="assets/nuvohla-room/2.webp" alt="Nuvohla Room'dan yayılan hava akışı" width="1500" height="943" loading="lazy"><div class="ac__t"><span class="mono">KLİNİK · VETERİNER</span><h3>Hasta değişimleri arasında sürekli destek</h3><a href="#urunler">Önerilen: Nuvohla Room →</a></div></li>
+    <li class="ac"><img src="assets/nuvohla-lift/2.webp" alt="Nuvohla Lift'ten yayılan hava akışı" width="1500" height="943" loading="lazy"><div class="ac__t"><span class="mono">ASANSÖR</span><h3>Günde yüzlerce kişinin paylaştığı kabin</h3><a href="#kurumsal">Önerilen: Nuvohla Lift →</a></div></li>
+    <li class="ac"><img src="assets/video/evcil-hayvan-kapak.jpg" alt="Oyuncak ayı ve Wellisair cihazı" width="960" height="540" loading="lazy"><div class="ac__t"><span class="mono">ÇOCUK ODASI</span><h3>Sessiz, ışıkları kısılabilir, gece boyu çalışır</h3><a href="#panel">Gece modunu görün →</a></div></li>
+  </ul>
+</section>
 
-  <!-- ================================================================
-       2.11 SSS
-       ================================================================ -->
-  <section class="section faq" id="sss" aria-labelledby="sss-baslik">
-    <div class="wrap faq-wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">Destek</p>
-        <h2 id="sss-baslik">Sık sorulan sorular</h2>
-      </header>
-      <div class="accordion reveal">
-        <details>
-          <summary>Ozon üretir mi?</summary>
-          <p>Bağımsız laboratuvar testlerinde ozon seviyesi 0,05 ppm'in, hidrojen peroksit (H₂O₂) seviyesi 1 ppm'in altında ölçülmüştür. <span class="rapor">[RAPOR]</span></p>
-        </details>
-        <details>
-          <summary>Çocuk ve evcil hayvan için uygun mu?</summary>
-          <p>Cihaz filtresiz ve 30 dB'in altında sessiz çalışır. Bağımsız testlerde ozon 0,05 ppm'in, H₂O₂ 1 ppm'in altında ölçülmüştür. <span class="rapor">[RAPOR]</span> Kullanım ortamınızla ilgili sorularınız için bize yazabilirsiniz.</p>
-        </details>
-        <details>
-          <summary>Kaç m²'ye yeter?</summary>
-          <p>Kapsama alanı modele ve ortamın yapısına göre değişir; değerler ürün sayfalarında yer alacak. Alanınıza uygun model ve adet için bize danışın.</p>
-        </details>
-        <details>
-          <summary>Kartuş ne zaman değişir?</summary>
-          <p>Kartuş yaklaşık 3 ayda bir değişir. Abonelikle yeni kartuşunuz zamanında kapınıza gelir; ayrıca filtre değişimi gerekmez.</p>
-        </details>
-        <details>
-          <summary>Filtreli cihazla birlikte kullanılır mı?</summary>
-          <p>Evet. Filtreli cihaz havayı içine çekip filtreden geçirirken Wellisair havaya ve yüzeylere yönelik çalışır; iki yöntem birbirini tamamlar.</p>
-        </details>
-        <details>
-          <summary>Garanti ve iade süresi nedir?</summary>
-          <p>Garanti süresi 2 yıldır (örnek). Mesafeli satışlarda teslimattan itibaren 14 gün içinde iade hakkınız vardır.</p>
-        </details>
+<!-- 11. Abonelik -->
+<section class="sub sec" id="abonelik" aria-labelledby="sub-title">
+  <div class="wrap sub__grid">
+    <div class="sub__img reveal"><img src="assets/wellisair/kartus-takma.webp" alt="Wellisair kartuşunun cihaza takılması" width="1800" height="1216" loading="lazy"></div>
+    <div class="sub__copy reveal">
+      <h2 id="sub-title">Kartuşunuz 90 günde bir kapınızda.</h2>
+      <p>Cihazın tek sarf malzemesi kartuş. Abonelikle değişim gününü siz düşünmezsiniz; yenisi bitmeden gelir.</p>
+      <div class="sub__row">
+        <div class="cycle" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="cycle__bg"/><circle cx="60" cy="60" r="52" class="cycle__fg" id="cycleFg"/></svg>
+          <span><b class="mono" id="cycleN">90</b><small>gün</small></span>
+        </div>
+        <div>
+          <div class="toggle" role="radiogroup" aria-label="Satın alma şekli">
+            <button role="radio" aria-checked="false" data-mode="once" type="button">Tek alım</button>
+            <button role="radio" aria-checked="true" data-mode="sub" type="button">Abonelik · %10</button>
+          </div>
+          <p class="buy__price"><b id="subPrice">1.350 ₺</b><span class="chip">örnek</span><small id="subNote">90 günde bir, ücretsiz kargo · istediğiniz zaman iptal</small></p>
+          <button class="btn btn--solid add" id="subAdd" type="button" data-id="kartus-sub" data-name="Wellisair kartuş · abonelik" data-price="1350">Sepete ekle</button>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Raporlar — şimdilik boş hedef -->
-  <section id="raporlar" class="reports-stub" aria-label="Test raporları">
-    <div class="wrap"><p>Test raporları sayfası hazırlanıyor.</p></div>
-  </section>
+<!-- 12. Videolar -->
+<section class="videos sec" aria-labelledby="vid-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="vid-title">Kullanımda görün.</h2>
+      <p>Üretici videoları. Ekran yazıları İngilizce; Türkçe altyazılar hazırlanıyor.</p>
+    </div>
+    <ul class="vrow">
+      <li class="reveal"><button class="vplay" type="button" data-video="assets/video/yeni-ev.mp4" data-title="Yeni evde ilk gün"><img src="assets/video/yeni-ev-kapak.jpg" alt="" width="960" height="540" loading="lazy"><span class="vplay__btn" aria-hidden="true"></span><span class="vplay__t"><b>Yeni evde ilk gün</b><small class="mono">0:30</small></span></button></li>
+      <li class="reveal"><button class="vplay" type="button" data-video="assets/video/yurt-odasi.mp4" data-title="Koku ve duman"><img src="assets/video/yurt-odasi-kapak.jpg" alt="" width="960" height="540" loading="lazy"><span class="vplay__btn" aria-hidden="true"></span><span class="vplay__t"><b>Koku ve duman</b><small class="mono">0:30</small></span></button></li>
+      <li class="reveal"><button class="vplay" type="button" data-video="assets/video/kuf.mp4" data-title="Küf ve nem"><img src="assets/video/kuf-kapak.jpg" alt="" width="960" height="540" loading="lazy"><span class="vplay__btn" aria-hidden="true"></span><span class="vplay__t"><b>Küf ve nem</b><small class="mono">0:30</small></span></button></li>
+      <li class="reveal"><button class="vplay" type="button" data-video="assets/video/evcil-hayvan.mp4" data-title="Çocuk odası"><img src="assets/video/evcil-hayvan-kapak.jpg" alt="" width="960" height="540" loading="lazy"><span class="vplay__btn" aria-hidden="true"></span><span class="vplay__t"><b>Çocuk odası</b><small class="mono">0:30</small></span></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13. Kurumsal -->
+<section class="corp sec" id="kurumsal" aria-labelledby="corp-title">
+  <div class="wrap corp__grid">
+    <div class="corp__copy reveal">
+      <h2 id="corp-title">Klinik, ofis, okul ya da bina için teklif.</h2>
+      <p>Alanınıza ve kullanımınıza göre cihaz sayısını ve yerleşimi birlikte planlayalım. Kurumsal faturalama, toplu kartuş tedariki ve montaj desteği sunuyoruz.</p>
+      <figure class="corp__img"><img src="assets/nuvohla-room/5.webp" alt="Nuvohla Room duvar montaj parçaları" width="1500" height="943" loading="lazy"></figure>
+    </div>
+    <form class="form reveal" id="corpForm" novalidate>
+      <p class="mono form__t">TEKLİF FORMU</p>
+      <div class="f"><label for="f-ad">Ad soyad</label><input id="f-ad" name="ad" autocomplete="name" required></div>
+      <div class="f"><label for="f-kurum">Kurum</label><input id="f-kurum" name="kurum" autocomplete="organization" required></div>
+      <div class="f-row">
+        <div class="f"><label for="f-alan">Alan (m²)</label><input id="f-alan" name="alan" inputmode="numeric"></div>
+        <div class="f"><label for="f-adet">Cihaz adedi</label><input id="f-adet" name="adet" inputmode="numeric"></div>
+      </div>
+      <div class="f"><label for="f-ilt">Telefon veya e-posta</label><input id="f-ilt" name="iletisim" required><span class="f__err" id="f-err" hidden>Bu alanları doldurun: ad soyad, kurum, iletişim.</span></div>
+      <button class="btn btn--solid btn--block" type="submit">Teklif iste</button>
+      <p class="form__ok" id="formOk" role="status" hidden>Teşekkürler, talebiniz alındı. Bir iş günü içinde dönüş yapacağız. <em>(prototip: gönderim yapılmadı)</em></p>
+    </form>
+  </div>
+</section>
+
+<!-- 14. SSS -->
+<section class="faq sec" id="sss" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 id="faq-title">Sık sorulanlar.</h2></div>
+    <div class="faq__grid">
+      <div class="faq__q" role="tablist" aria-label="Sorular" aria-orientation="vertical">
+        <button role="tab" id="q1" aria-controls="a1" aria-selected="true">Ozon üretir mi?</button>
+        <button role="tab" id="q2" aria-controls="a2" aria-selected="false" tabindex="-1">Çocuk ve evcil hayvan için uygun mu?</button>
+        <button role="tab" id="q3" aria-controls="a3" aria-selected="false" tabindex="-1">Kaç m²'ye yeter?</button>
+        <button role="tab" id="q4" aria-controls="a4" aria-selected="false" tabindex="-1">Kartuş ne zaman değişir?</button>
+        <button role="tab" id="q5" aria-controls="a5" aria-selected="false" tabindex="-1">Filtreli cihazla birlikte kullanılır mı?</button>
+        <button role="tab" id="q6" aria-controls="a6" aria-selected="false" tabindex="-1">Garanti ve iade nasıl?</button>
+      </div>
+      <div class="faq__a">
+        <div role="tabpanel" id="a1" aria-labelledby="q1"><p>Bağımsız testlerde ozon değeri 0,05 ppm'in altında ölçüldü; bu değer iş sağlığı ve güvenliği sınırlarının altındadır. <span class="rapor">RAPOR</span></p></div>
+        <div role="tabpanel" id="a2" aria-labelledby="q2" hidden><p>Cihaz, ürettiği moleküllerin güvenlik sınırlarının altında kalacağı yoğunlukta çalışır. Gece modu sayesinde çocuk odasında ışık da yaymaz. Test sonuçları rapor sayfasındadır. <span class="rapor">RAPOR</span></p></div>
+        <div role="tabpanel" id="a3" aria-labelledby="q3" hidden><p>WADU-02 için önerilen alan yaklaşık 30–60 m². Daha geniş alanlarda birden fazla cihaz öneririz; kurumsal ekibimiz yerleşimi planlamanıza yardımcı olur.</p></div>
+        <div role="tabpanel" id="a4" aria-labelledby="q4" hidden><p>Ortalama 90 günde bir. Panelde "kartuş bitmek üzere" ışığı yaklaşık 10 gün önce yanar. Abonelikte yeni kartuş bu tarihten önce kapınızda olur.</p></div>
+        <div role="tabpanel" id="a5" aria-labelledby="q5" hidden><p>Evet. Filtreli cihaz havadaki parçacıkları tutar; Wellisair ise havaya ve yüzeylere kendisi ulaşır. İkisi birbirini tamamlar.</p></div>
+        <div role="tabpanel" id="a6" aria-labelledby="q6" hidden><p>Cihazlar 2 yıl garantilidir <em>(örnek)</em>. Online alışverişlerde 14 gün içinde iade hakkınız vardır. Garanti ve servis Türkiye'de Intrafarma tarafından verilir.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<!-- ================================================================
-     2.12 FOOTER
-     ================================================================ -->
-<footer class="site-footer">
+<!-- 15. Footer -->
+<footer class="footer">
   <div class="wrap">
-    <div class="footer-top">
-      <div class="newsletter">
-        <h2>Bültene kaydolun</h2>
-        <p>Kartuş hatırlatmaları, kullanım ipuçları ve yeni ürünler. Ayda en fazla bir e-posta.</p>
-        <form class="nl-form" data-nl-form>
-          <label class="visually-hidden" for="nl-email">E-posta adresiniz</label>
-          <input id="nl-email" type="email" placeholder="E-posta adresiniz" required autocomplete="email">
-          <button class="btn btn-primary" type="submit">Kaydol</button>
-        </form>
-        <p class="form-msg" data-nl-msg role="status" aria-live="polite"></p>
+    <div class="footer__top">
+      <div>
+        <p class="mono glow-t">BÜLTEN</p>
+        <h2>Temiz hava notları, ayda bir.</h2>
       </div>
-
-      <nav class="footer-cols" aria-label="Alt menü">
-        <div>
-          <h3>Ürünler</h3>
-          <ul>
-            <li><a href="#wadu-02">Wellisair WADU-02</a></li>
-            <li><a href="#nuvohla-room">Nuvohla Room</a></li>
-            <li><a href="#nuvohla-lift">Nuvohla Lift</a></li>
-            <li><a href="#abonelik">Kartuş ve abonelik</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Keşfet</h3>
-          <ul>
-            <li><a href="#nasil-calisir">Nasıl çalışır</a></li>
-            <li><a href="#kullanim-alanlari">Kullanım alanları</a></li>
-            <li><a href="#kurumsal">Kurumsal</a></li>
-            <li><a href="#sss">Destek</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Yasal</h3>
-          <ul>
-            <li><a href="#mesafeli-satis">Mesafeli satış sözleşmesi</a></li>
-            <li><a href="#kvkk">KVKK</a></li>
-            <li><a href="#cerez">Çerez politikası</a></li>
-            <li><a href="#iade">İade koşulları</a></li>
-          </ul>
-        </div>
-      </nav>
+      <form class="news" id="newsForm">
+        <label class="sr" for="n-mail">E-posta adresiniz</label>
+        <input id="n-mail" type="email" placeholder="E-posta adresiniz" required>
+        <button class="btn btn--glow" type="submit">Kaydol</button>
+      </form>
     </div>
-
-    <div class="footer-bottom">
-      <ul class="pay-logos" aria-label="Ödeme seçenekleri">
-        <li>iyzico</li>
-        <li>Taksit</li>
-      </ul>
-      <p>Wellisair Türkiye distribütörü <a href="#intrafarma">Intrafarma</a></p>
-      <p class="small">© 2026 Wellisair Türkiye · Prototip</p>
+    <div class="footer__cols">
+      <nav aria-label="Ürünler"><h3 class="mono">ÜRÜNLER</h3><a href="#urunler">Wellisair WADU-02</a><a href="#urunler">Nuvohla Room</a><a href="#urunler">Nuvohla Lift</a><a href="#abonelik">Kartuş ve abonelik</a></nav>
+      <nav aria-label="Keşfet"><h3 class="mono">KEŞFET</h3><a href="#lab">Nasıl çalışır</a><a href="#alanlar">Kullanım alanları</a><a href="#raporlar">Test raporları</a><a href="#kurumsal">Kurumsal teklif</a></nav>
+      <nav aria-label="Yasal"><h3 class="mono">YASAL</h3><a href="#">Mesafeli satış sözleşmesi</a><a href="#">KVKK aydınlatma metni</a><a href="#">Çerez politikası</a><a href="#">İade koşulları</a></nav>
+      <div><h3 class="mono">ÖDEME</h3><p class="pay"><span>iyzico</span><span>Taksit</span><span>Havale/EFT</span></p></div>
+    </div>
+    <div class="footer__bot">
+      <p>Wellisair Türkiye distribütörü <a href="https://www.intrafarma.com.tr" rel="noopener">Intrafarma</a>.</p>
+      <p class="mono">© 2026 · PROTOTİP · GÖRSELLER: WELLIS / AIRTÈCNICS</p>
     </div>
   </div>
 </footer>
+
+<!-- Sepet -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Sepet" aria-hidden="true">
+  <header class="cart__h"><h2>Sepetiniz</h2><button class="ibtn" id="cartClose" type="button" aria-label="Sepeti kapat"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></header>
+  <ul class="cart__list" id="cartList"></ul>
+  <footer class="cart__f">
+    <p class="cart__sum"><span>Ara toplam</span><b id="cartTotal">0 ₺</b></p>
+    <p class="cart__note">Kargo ve taksit seçenekleri ödeme adımında. Fiyatlar örnektir.</p>
+    <button class="btn btn--solid btn--block" type="button" disabled>Ödemeye geç (prototip)</button>
+  </footer>
+</aside>
+
+<!-- Video penceresi -->
+<dialog class="vmodal" id="vmodal" aria-label="Video">
+  <button class="ibtn vmodal__x" type="button" aria-label="Videoyu kapat"><svg viewBox="0 0 24 24" width="20" height="20"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <video controls playsinline preload="none"></video>
+</dialog>
 
 <script src="js/main.js" defer></script>
 </body>

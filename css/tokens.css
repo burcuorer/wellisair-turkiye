@@ -1,71 +1,83 @@
-/* ==========================================================================
-   Wellisair Türkiye — tasarım değişkenleri
-   Renkleri koda gömme; her yerde bu değişkenleri kullan.
-   ========================================================================== */
+/* Wellisair Türkiye — tasarım değişkenleri (BRIEF-02)
+   Yön: temiz biyo-teknoloji, hafif cyberpunk.
+   Zemin: Pantone 2026 Cloud Dancer (11-4201) + buz mavisi. Laboratuvar sahnesi: derin lacivert. */
 :root {
-  /* Renk — zemin */
-  --cloud: #F0EEE9;            /* Pantone 2026 Cloud Dancer (11-4201) — ana zemin */
-  --cloud-rgb: 240 238 233;    /* yarı saydam kullanım için (header, cam kart) */
+  /* Açık zemin */
+  --cloud: #F0EEE9;
+  --cloud-88: rgba(240, 238, 233, .88);
+  --cloud-0: rgba(240, 238, 233, 0);
   --white: #FFFFFF;
-  --white-rgb: 255 255 255;
+  --white-60: rgba(255, 255, 255, .6);
+  --white-80: rgba(255, 255, 255, .8);
 
-  /* Renk — buz mavisi */
-  --ice-50:  #F3F9FB;
+  /* Buz mavisi */
+  --ice-50: #F3F9FB;
   --ice-100: #E3F1F6;
   --ice-200: #C9E4EE;
   --ice-300: #A6D2E2;
 
-  /* Renk — vurgu (cloud/beyaz üstünde AA) */
-  --air-600: #2C7A9B;
-  --air-700: #1F5F7A;
-  --air-rgb: 44 122 155;
+  /* Derin lacivert (laboratuvar, footer) */
+  --deep-900: #071A26;
+  --deep-800: #0C2636;
+  --deep-700: #123447;
+  --deep-line: rgba(95, 227, 240, .16);
+  --deep-text: #C8DCE4;
+  --deep-muted: #8AA5B1;
 
-  /* Renk — metin (saf siyah yok) */
-  --ink-900: #10242E;
+  /* Vurgu */
+  --air-600: #1F7FA6;   /* buton zemini, beyaz metinle */
+  --air-700: #155F80;   /* açık zeminde link/vurgu metni */
+  --glow: #5FE3F0;      /* yalnızca koyu zeminde */
+  --glow-30: rgba(95, 227, 240, .3);
+  --glow-12: rgba(95, 227, 240, .12);
+  --holo: linear-gradient(120deg, #C9E4EE 0%, #5FE3F0 35%, #B9C6F2 65%, #E3F1F6 100%);
+
+  /* Metin */
+  --ink-900: #0E202A;
   --ink-600: #4A5E68;
-  --ink-rgb: 16 36 46;
+  --ink-400: #5A6D76;
 
-  /* Renk — onay (az kullan) */
-  --leaf: #3E8E7E;
+  /* Onay */
+  --leaf: #2F8A78;
+
+  /* Çizgi, gölge (zemine göre renkli) */
+  --line: rgba(14, 32, 42, .10);
+  --line-strong: rgba(14, 32, 42, .18);
+  --shadow-sm: 0 1px 2px rgba(21, 95, 128, .06), 0 4px 14px rgba(21, 95, 128, .06);
+  --shadow-md: 0 10px 30px rgba(21, 95, 128, .10), 0 30px 80px rgba(21, 95, 128, .10);
+  --shadow-glow: 0 0 0 1px var(--glow-30), 0 0 40px var(--glow-12);
+  --scrim: rgba(7, 26, 38, .55);
 
   /* Tipografi */
-  --font-head: "Manrope", system-ui, sans-serif;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --fs-xs: 0.8125rem;
-  --fs-sm: 0.9375rem;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-mono: .75rem;
+  --fs-sm: .9375rem;
   --fs-md: 1.0625rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
-  --fs-hero: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
-  --fs-num: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --fs-lg: clamp(1.25rem, 1.05rem + .7vw, 1.625rem);
+  --fs-xl: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  --fs-2xl: clamp(2.6rem, 1.5rem + 4.4vw, 5.25rem);
+  --fs-num: clamp(2.6rem, 1.8rem + 3.2vw, 4.75rem);
 
-  /* Boşluk */
-  --sp-1: 0.25rem;
-  --sp-2: 0.5rem;
-  --sp-3: 0.75rem;
-  --sp-4: 1rem;
-  --sp-5: 1.5rem;
-  --sp-6: 2rem;
-  --sp-7: 3rem;
-  --sp-8: 4.5rem;
-  --sp-9: clamp(4.5rem, 3rem + 6vw, 8rem);   /* bölüm arası */
-
-  /* Köşe, gölge, çizgi */
-  --r-sm: 12px;
+  /* Boşluk, şekil */
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(5rem, 3rem + 6vw, 9.5rem);
+  --r-sm: 10px;
   --r-md: 16px;
-  --r-lg: 20px;
-  --r-pill: 999px;
-  --shadow-soft: 0 1px 2px rgb(var(--ink-rgb) / 0.04), 0 8px 24px rgb(var(--ink-rgb) / 0.06);
-  --shadow-lift: 0 2px 4px rgb(var(--ink-rgb) / 0.05), 0 18px 40px rgb(var(--ink-rgb) / 0.09);
-  --line: rgb(var(--ink-rgb) / 0.1);
+  --r-lg: 24px;
+  --container: 1280px;
+  --header-h: 72px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
 
-  /* Düzen */
-  --wrap: 1200px;
-  --header-h: 84px;
-  --header-h-small: 64px;
-
-  /* Hareket */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --dur: 0.35s;
+  /* Katman sırası */
+  --z-header: 50;
+  --z-scrim: 80;
+  --z-drawer: 90;
+  --z-modal: 100;
 }
