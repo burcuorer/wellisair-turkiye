@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Wellisair Türkiye — tasarım değişkenleri
+   Renkleri koda gömme; her yerde bu değişkenleri kullan.
+   ========================================================================== */
+:root {
+  /* Renk — zemin */
+  --cloud: #F0EEE9;            /* Pantone 2026 Cloud Dancer (11-4201) — ana zemin */
+  --cloud-rgb: 240 238 233;    /* yarı saydam kullanım için (header, cam kart) */
+  --white: #FFFFFF;
+  --white-rgb: 255 255 255;
+
+  /* Renk — buz mavisi */
+  --ice-50:  #F3F9FB;
+  --ice-100: #E3F1F6;
+  --ice-200: #C9E4EE;
+  --ice-300: #A6D2E2;
+
+  /* Renk — vurgu (cloud/beyaz üstünde AA) */
+  --air-600: #2C7A9B;
+  --air-700: #1F5F7A;
+  --air-rgb: 44 122 155;
+
+  /* Renk — metin (saf siyah yok) */
+  --ink-900: #10242E;
+  --ink-600: #4A5E68;
+  --ink-rgb: 16 36 46;
+
+  /* Renk — onay (az kullan) */
+  --leaf: #3E8E7E;
+
+  /* Tipografi */
+  --font-head: "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --fs-hero: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --fs-num: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+
+  /* Boşluk */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: clamp(4.5rem, 3rem + 6vw, 8rem);   /* bölüm arası */
+
+  /* Köşe, gölge, çizgi */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(var(--ink-rgb) / 0.04), 0 8px 24px rgb(var(--ink-rgb) / 0.06);
+  --shadow-lift: 0 2px 4px rgb(var(--ink-rgb) / 0.05), 0 18px 40px rgb(var(--ink-rgb) / 0.09);
+  --line: rgb(var(--ink-rgb) / 0.1);
+
+  /* Düzen */
+  --wrap: 1200px;
+  --header-h: 84px;
+  --header-h-small: 64px;
+
+  /* Hareket */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.35s;
+}

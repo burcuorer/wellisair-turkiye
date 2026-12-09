@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F9FB"/><stop offset=".6" stop-color="#E3F1F6"/><stop offset="1" stop-color="#C9E4EE"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#g)"/>
+<rect x="16" y="16" width="1888" height="1048" rx="18" fill="none" stroke="#A6D2E2" stroke-width="2" stroke-dasharray="10 10"/>
+<circle cx="1574.3999999999999" cy="237.6" r="151.20000000000002" fill="#FFFFFF" opacity=".5"/>
+<circle cx="345.59999999999997" cy="864.0" r="97.2" fill="#FFFFFF" opacity=".45"/>
+<text x="1497.6000000000001" y="300" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="500" fill="#1F5F7A">Hero arka plan videosu / poster</text>
+<text x="1497.6000000000001" y="370" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="33" fill="#4A5E68">YER TUTUCU · 16:9 · hero-loop.mp4 gelecek</text>
+</svg>
