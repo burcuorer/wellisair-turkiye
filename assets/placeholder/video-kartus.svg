@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F9FB"/><stop offset="1" stop-color="#C9E4EE"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#g)"/>
+<rect x="12" y="12" width="1256" height="696" fill="none" stroke="#A6D2E2" stroke-width="2" stroke-dasharray="10 8" rx="14"/>
+<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Inter, Arial, sans-serif" font-size="37" fill="#4A5E68">Video kapağı · Kartuş değişimi</text>
+<text x="50%" y="419.2" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#9AAAB2">YER TUTUCU · gerçek dosya assets/ içine gelecek</text>
+</svg>

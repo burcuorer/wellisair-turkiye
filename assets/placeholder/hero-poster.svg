@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F9FB"/><stop offset="1" stop-color="#C9E4EE"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#g)"/>
+<rect x="12" y="12" width="1896" height="1056" fill="none" stroke="#A6D2E2" stroke-width="2" stroke-dasharray="10 8" rx="14"/>
+<text x="96%" y="88%" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="34" fill="#4A5E68">Hero döngü videosu posteri · 16:9</text>
+<text x="96%" y="1010" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="33" fill="#9AAAB2">YER TUTUCU · gerçek dosya assets/ içine gelecek</text>
+</svg>
