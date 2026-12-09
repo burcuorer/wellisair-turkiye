@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/wellisair/hero-urun-mavi.webp">
-<link rel="stylesheet" href="css/tokens.css?v=2">
-<link rel="stylesheet" href="css/main.css?v=2">
+<link rel="stylesheet" href="css/tokens.css?v=3">
+<link rel="stylesheet" href="css/main.css?v=3">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -146,14 +146,20 @@
 <!-- 5. Laboratuvar: nasıl çalışır -->
 <section class="lab" id="lab" aria-labelledby="lab-title">
   <div class="lab__band">
-    <video class="lab__video" muted loop playsinline preload="none" poster="assets/video/lab-loop-poster.jpg" aria-hidden="true">
-      <source data-src="assets/video/lab-loop.mp4" type="video/mp4">
-    </video>
-    <div class="lab__shade"></div>
-    <div class="wrap lab__intro">
-      <p class="mono glow-t">LAB · 01 / NASIL ÇALIŞIR</p>
-      <h2 id="lab-title">Filtrelemez. Kaynağa gider.</h2>
-      <p>Filtreli cihazlar havayı içine çekip tutar. Wellisair ise ürettiği molekülleri odaya gönderir; havada ve yüzeylerde kirleticiyi bulup parçalar.</p>
+    <canvas class="particles" data-tone="dark"></canvas>
+    <div class="wrap lab__bandgrid">
+      <div class="lab__intro">
+        <p class="mono glow-t">LAB · 01 / NASIL ÇALIŞIR</p>
+        <h2 id="lab-title">Filtrelemez. Kaynağa gider.</h2>
+        <p>Filtreli cihazlar havayı içine çekip tutar. Wellisair ise ürettiği molekülleri odaya gönderir; havada ve yüzeylerde kirleticiyi bulup parçalar.</p>
+      </div>
+      <div class="dev3d" aria-hidden="true">
+        <div class="dev3d__stage">
+          <span class="dev3d__ring r1"></span><span class="dev3d__ring r2"></span><span class="dev3d__ring r3"></span>
+          <img class="dev3d__img" src="assets/wellisair/wadu-3b.webp" alt="" width="550" height="868">
+          <span class="dev3d__tag t1 mono">OH·</span><span class="dev3d__tag t2 mono">3,6 W</span><span class="dev3d__tag t3 mono">&lt; 30 dB</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -173,8 +179,9 @@
         <circle cx="200" cy="200" r="150" fill="none" stroke="#5FE3F0" stroke-opacity=".18" stroke-dasharray="2 6" class="orbit"/>
         <!-- cihaz -->
         <g class="m-dev">
-          <rect x="168" y="300" width="64" height="76" rx="14" fill="#0C2636" stroke="#5FE3F0" stroke-opacity=".5"/>
-          <rect x="182" y="312" width="36" height="4" rx="2" fill="#5FE3F0" filter="url(#glo)"/>
+          <ellipse cx="200" cy="384" rx="52" ry="9" fill="none" stroke="#5FE3F0" stroke-opacity=".55"/>
+          <ellipse cx="200" cy="384" rx="34" ry="5" fill="#5FE3F0" fill-opacity=".25" filter="url(#glo)"/>
+          <image href="assets/wellisair/wadu-3b.webp" x="172" y="290" width="56" height="88" preserveAspectRatio="xMidYMid meet"/>
         </g>
         <!-- OH molekülleri -->
         <g class="m-oh">
@@ -271,7 +278,7 @@
     </div>
     <div class="pgrid">
       <article class="pc pc--lead reveal" data-id="wadu" data-name="Wellisair WADU-02" data-price="18900">
-        <div class="pc__img"><img src="assets/wellisair/urun-1.webp" alt="Wellisair WADU-02, önden" width="1500" height="943" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
+        <div class="pc__img"><img src="assets/wellisair/wadu-3b.webp" alt="Wellisair WADU-02, önden" width="550" height="868" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
         <div class="pc__body">
           <p class="mono pc__for">EV · OFİS · 30–60 m²</p>
           <h3>Wellisair WADU-02</h3>
@@ -283,7 +290,7 @@
         </div>
       </article>
       <article class="pc reveal" data-id="room" data-name="Nuvohla Room" data-price="24900">
-        <div class="pc__img"><img src="assets/nuvohla-room/1.webp" alt="Nuvohla Room, ayaklı stand üzerinde" width="1500" height="943" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
+        <div class="pc__img"><img src="assets/nuvohla-room/room-3b.webp" alt="Nuvohla Room, ayaklı stand üzerinde" width="506" height="887" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
         <div class="pc__body">
           <p class="mono pc__for">KLİNİK · OFİS · BEKLEME SALONU</p>
           <h3>Nuvohla Room</h3>
@@ -295,7 +302,7 @@
         </div>
       </article>
       <article class="pc reveal">
-        <div class="pc__img"><img src="assets/nuvohla-lift/1.webp" alt="Nuvohla Lift, asansör kabini için" width="1500" height="943" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
+        <div class="pc__img"><img src="assets/nuvohla-lift/lift-3b.webp" alt="Nuvohla Lift, asansör kabini için" width="539" height="883" loading="lazy"><span class="scan" aria-hidden="true"></span></div>
         <div class="pc__body">
           <p class="mono pc__for">ASANSÖR · 12 V</p>
           <h3>Nuvohla Lift</h3>
@@ -593,7 +600,7 @@
   <video controls playsinline preload="none"></video>
 </dialog>
 
-<script src="js/main.js?v=2" defer></script>
-<script src="js/odani-tara.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
+<script src="js/odani-tara.js?v=3" defer></script>
 </body>
 </html>

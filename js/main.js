@@ -130,6 +130,22 @@
     }, { threshold: .2 }).observe(lv);
   }
 
+  /* 3B Wellisair: imleç ve kaydırmayla hafif eğim */
+  const d3 = $('.dev3d__stage');
+  if (d3 && !reduced) {
+    const host = $('.lab__band');
+    host.addEventListener('pointermove', e => {
+      const r = host.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      d3.style.setProperty('--ry', (-14 + x * 26).toFixed(1) + 'deg'); d3.style.setProperty('--rx', (4 - y * 10).toFixed(1) + 'deg');
+    });
+    host.addEventListener('pointerleave', () => { d3.style.removeProperty('--ry'); d3.style.removeProperty('--rx'); });
+    addEventListener('scroll', () => {
+      const r = host.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (innerHeight - r.top) / (innerHeight + r.height);
+      if (!host.matches(':hover')) d3.style.setProperty('--ry', (-26 + p * 24).toFixed(1) + 'deg');
+    }, { passive: true });
+  }
+
   /* Laboratuvar adımları */
   const mol = $('#mol'), steps = $$('.lstep'), ind = $('#stepInd');
   const setStep = n => {
@@ -138,7 +154,7 @@
   };
   if (reduced) { setStep(3); steps.forEach(s => s.classList.add('is-on')); }
   else {
-    const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStep(e.target.dataset.step)), { rootMargin: '-45% 0px -45% 0px' });
+    const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setStep(e.target.dataset.step)), { rootMargin: matchMedia('(max-width: 860px)').matches ? '-52% 0px -33% 0px' : '-28% 0px -58% 0px' });
     steps.forEach(s => sio.observe(s));
   }
 

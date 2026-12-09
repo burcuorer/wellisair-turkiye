@@ -2,6 +2,14 @@
 
 Her işin sonunda buraya kısa bir satır eklenir. Dil: müşteriye anlatılacak gibi, sade.
 
+## Hizalama ve 3B ürün düzeltmeleri (09.12.2026 akşam)
+
+- **Doğa → Laboratuvar geçişi:** Ormandan koyu bölüme geçerken siyah bir bant ve yarıda kesilmiş bir ürün videosu vardı. Artık doğa görseli doğrudan laboratuvarın laciverdine akıyor, araya kesik girmiyor.
+- **3B Wellisair:** Laboratuvarın girişinde gerçek ürün, arka planı temizlenmiş haliyle hologram platformun üstünde süzülüyor. İmleç ve kaydırmayla hafifçe dönüyor; yanında 3,6 W, 30 dB altı ve OH etiketleri var. Molekül animasyonundaki düz kutu da aynı ürünün küçük haliyle değişti.
+- **Adımlar daha erken bitiyor:** "Üret → Yayıl → Parçala" adımları artık yaklaşık bir ekranlık kaydırmada tamamlanıyor; önceki halinde üçüncü adıma ulaşmak için çok aşağı inmek gerekiyordu. Telefonda adımlar animasyon kutusunun altında okunurken değişiyor.
+- **Başlık hizaları:** Doğa bölümündeki başlık ve metin tek sütunda, aynı sol çizgide; arkasına okunurluk için hafif bir gölge eklendi. Filtre karşılaştırmasında video ile başlık artık aynı üst çizgiden başlıyor.
+- **Ürün kartları:** Ürünler yarıda kesilmiyor; üçü de arka planı temizlenmiş görselle, buz mavisi bir zemin üzerinde, gölgesiyle ve tam görünüyor.
+
 ## BRIEF-03 — "Odanı tara" ve yerel sahneler (09.12.2026)
 
 - **Odanı tara:** Ziyaretçi alanını (ev, çocuk odası, ofis, klinik, veteriner, asansör), metrekareyi ve varsa kaynağı (evcil hayvan, nem, duman…) seçiyor; kaç cihaz gerektiğini, yıllık maliyeti ve odanın planını anında görüyor. Rakip sitelerde bu yok; "hangi cihazı, kaç tane?" sorusunu satış ekibine gelmeden yanıtlıyor.
