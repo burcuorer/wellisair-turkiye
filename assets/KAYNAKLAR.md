@@ -12,6 +12,7 @@ Dosyalar 09.12.2026'da tarayıcı üzerinden indirildi, web için işlendi ve bu
 | `wellisair/mutfak.webp`, `aile-mutfak.webp` | slide5, slide7 | Yazı ve buton kırpıldı | Kullanım alanları |
 | `wellisair/kartus-takma.webp` | slide6 | Yazı kırpıldı | Hero sahne 4, abonelik, menü |
 | `wellisair/urun-1..5.webp` | airtecnics.com | WebP | Ürün kartı, menü |
+| `tr/salon, cocuk-odasi, mutfak, ofis, klinik, veteriner, asansor.webp` | Gemini ile üretildi (gerçek ürün görseli referans verildi), 09.12.2026 · orijinaller Drive "03 Yerel sahneler" | 1800 px WebP | Hero sahne 3, Kullanım alanları, Odanı tara · **yayın öncesi logo kontrolü; veteriner sahnesinde küçük İngilizce tabela var** |
 | `nuvohla-room/1..5.webp`, `olculer.svg` | airtecnics.com | WebP | Ürün kartı, alanlar, kurumsal |
 | `nuvohla-lift/1..4.webp`, `olculer.svg` | airtecnics.com | WebP | Ürün kartı, alanlar, menü |
 | `video/lab-loop.mp4` + poster | wellisairpure.com "Dorm Room" 0–9,5 sn | Yazısız bölüm, köşe filigranları kırpıldı, kesintisiz döngü, 176 KB | Laboratuvar bandı |

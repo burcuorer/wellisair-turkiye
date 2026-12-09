@@ -67,12 +67,14 @@
         </li>
         <li><a class="nav__a" href="#lab">Nasıl çalışır</a></li>
         <li><a class="nav__a" href="#alanlar">Kullanım alanları</a></li>
+        <li class="show-m"><a class="nav__a" href="#odani-tara">Odanı tara</a></li>
         <li><a class="nav__a" href="#kurumsal">Kurumsal</a></li>
         <li><a class="nav__a" href="#sss">Destek</a></li>
       </ul>
     </nav>
 
     <div class="tools">
+      <a class="scan-btn hide-m" href="#odani-tara"><span class="dot"></span>Odanı tara</a>
       <button class="ibtn" type="button" aria-label="Ara"><svg viewBox="0 0 24 24" width="21" height="21"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <button class="ibtn hide-m" type="button" aria-label="Hesabım"><svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <button class="ibtn" id="cartBtn" type="button" aria-label="Sepet" aria-controls="cart" aria-expanded="false">
@@ -99,6 +101,7 @@
         <div class="buy__row">
           <button class="btn btn--solid add" type="button">Sepete ekle</button>
           <a class="tlink" href="#lab">Nasıl çalışır →</a>
+          <a class="tlink" href="#odani-tara">Odama kaç cihaz? →</a>
         </div>
       </div>
     </div>
@@ -108,7 +111,7 @@
       <div class="hero__frame">
         <figure class="scene is-on" data-scene="0"><img src="assets/wellisair/hero-urun-mavi.webp" alt="Wellisair WADU-02, açık mavi zeminde" width="1400" height="1250"></figure>
         <figure class="scene" data-scene="1"><img src="assets/wellisair/cgi-orman-hidroksil.webp" alt="Orman ve göl üzerinde süzülen hidroksil molekülleri" width="1800" height="1216" loading="lazy"></figure>
-        <figure class="scene" data-scene="2"><img src="assets/wellisair/cgi-salon-hidroksil.webp" alt="Salonda hidroksil yayan Wellisair cihazı" width="1800" height="1216" loading="lazy"></figure>
+        <figure class="scene" data-scene="2"><img src="assets/tr/salon.webp" alt="İstanbul'da bir salonda hidroksil yayan Wellisair" width="1800" height="1013" loading="lazy"></figure>
         <figure class="scene" data-scene="3"><img src="assets/wellisair/kartus-takma.webp" alt="Wellisair cihazına kartuş takan bir kişi" width="1800" height="1216" loading="lazy"></figure>
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       </div>
@@ -357,13 +360,101 @@
     </div>
   </div>
   <ul class="strip" id="strip">
-    <li class="ac"><img src="assets/wellisair/aile-mutfak.webp" alt="Mutfakta oynayan köpek ve yanında Wellisair" width="1800" height="1216" loading="lazy"><div class="ac__t"><span class="mono">EV · AİLE</span><h3>Çocuk, evcil hayvan, yemek kokusu</h3><a href="#urunler">Önerilen: WADU-02 →</a></div></li>
-    <li class="ac"><img src="assets/wellisair/mutfak.webp" alt="Aydınlık mutfakta Wellisair" width="1800" height="1216" loading="lazy"><div class="ac__t"><span class="mono">MUTFAK · VOC</span><h3>Pişirme ve temizlik ürünlerinden kalan bileşikler</h3><a href="#urunler">Önerilen: WADU-02 →</a></div></li>
-    <li class="ac"><img src="assets/video/kuf-kapak.jpg" alt="Wellisair cihazı, koyu zeminde" width="960" height="540" loading="lazy"><div class="ac__t"><span class="mono">KÜF · NEM</span><h3>Banyo, bodrum, nemli köşeler</h3><a href="#urunler">Önerilen: WADU-02 →</a></div></li>
-    <li class="ac"><img src="assets/nuvohla-room/2.webp" alt="Nuvohla Room'dan yayılan hava akışı" width="1500" height="943" loading="lazy"><div class="ac__t"><span class="mono">KLİNİK · VETERİNER</span><h3>Hasta değişimleri arasında sürekli destek</h3><a href="#urunler">Önerilen: Nuvohla Room →</a></div></li>
-    <li class="ac"><img src="assets/nuvohla-lift/2.webp" alt="Nuvohla Lift'ten yayılan hava akışı" width="1500" height="943" loading="lazy"><div class="ac__t"><span class="mono">ASANSÖR</span><h3>Günde yüzlerce kişinin paylaştığı kabin</h3><a href="#kurumsal">Önerilen: Nuvohla Lift →</a></div></li>
-    <li class="ac"><img src="assets/video/evcil-hayvan-kapak.jpg" alt="Oyuncak ayı ve Wellisair cihazı" width="960" height="540" loading="lazy"><div class="ac__t"><span class="mono">ÇOCUK ODASI</span><h3>Sessiz, ışıkları kısılabilir, gece boyu çalışır</h3><a href="#panel">Gece modunu görün →</a></div></li>
+    <li class="ac"><img src="assets/tr/salon.webp" alt="İstanbul'da bir salonda kanepe yanında duran Wellisair" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">EV · SALON</span><h3>Ailenin, misafirin, çay sohbetinin olduğu oda</h3><a href="#odani-tara" data-area="ev">Salonunu tara →</a></div></li>
+    <li class="ac"><img src="assets/tr/cocuk-odasi.webp" alt="Çocuk odasında şifonyer üstünde Wellisair" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">ÇOCUK ODASI</span><h3>Sessiz, ışıkları kısılabilir, gece boyu çalışır</h3><a href="#odani-tara" data-area="cocuk">Çocuk odasını tara →</a></div></li>
+    <li class="ac"><img src="assets/tr/mutfak.webp" alt="Mutfak tezgâhında Wellisair, ocaktaki buharı dağıtıyor" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">MUTFAK · VOC</span><h3>Pişirme ve temizlik ürünlerinden kalan kokular</h3><a href="#odani-tara" data-area="ev">Mutfağını tara →</a></div></li>
+    <li class="ac"><img src="assets/tr/ofis.webp" alt="Maslak manzaralı toplantı odasında Wellisair" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">OFİS · OKUL</span><h3>Kalabalık toplantı odası, sınıf, açık ofis</h3><a href="#odani-tara" data-area="ofis">Ofisini tara →</a></div></li>
+    <li class="ac"><img src="assets/tr/klinik.webp" alt="Muayene odasında duvara monte Nuvohla Room" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">KLİNİK</span><h3>Hasta değişimleri arasında sürekli destek</h3><a href="#odani-tara" data-area="klinik">Kliniğini tara →</a></div></li>
+    <li class="ac"><img src="assets/tr/veteriner.webp" alt="Veteriner bekleme salonunda duvarda Nuvohla Room, yerde köpek" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">VETERİNER</span><h3>Hayvan kokusuna karşı sessiz çözüm</h3><a href="#odani-tara" data-area="veteriner">Bekleme salonunu tara →</a></div></li>
+    <li class="ac"><img src="assets/tr/asansor.webp" alt="Asansör kabininde duvara monte Nuvohla" width="1800" height="1013" loading="lazy"><div class="ac__t"><span class="mono">ASANSÖR</span><h3>Günde yüzlerce kişinin paylaştığı kabin</h3><a href="#odani-tara" data-area="asansor">Kabin için hesapla →</a></div></li>
+    <li class="ac"><img src="assets/video/kuf-kapak.jpg" alt="Wellisair cihazı, koyu zeminde" width="960" height="540" loading="lazy"><div class="ac__t"><span class="mono">KÜF · NEM</span><h3>Banyo, bodrum, nemli köşeler</h3><a href="#odani-tara" data-area="ev" data-src="kuf">Nemli alanı tara →</a></div></li>
   </ul>
+</section>
+
+<!-- 10b. Odanı tara -->
+<section class="tara sec" id="odani-tara" aria-labelledby="scan-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="scan-title">Odanı tara.</h2>
+      <p>Alanını, büyüklüğünü ve havayı neyin yorduğunu seç. Kaç cihaz gerektiğini, yıllık maliyeti ve odanın planını hemen gör.</p>
+    </div>
+    <div class="scan__grid">
+      <form class="scan__form" id="scanForm" novalidate>
+        <fieldset class="sstep">
+          <legend><span class="mono">01</span>Alan</legend>
+          <div class="areas-opt">
+            <label class="aopt"><input type="radio" name="alan" value="ev" checked><img src="assets/tr/salon.webp" alt="" width="1800" height="1013" loading="lazy"><span>Ev</span></label>
+            <label class="aopt"><input type="radio" name="alan" value="cocuk"><img src="assets/tr/cocuk-odasi.webp" alt="" width="1800" height="1013" loading="lazy"><span>Çocuk odası</span></label>
+            <label class="aopt"><input type="radio" name="alan" value="ofis"><img src="assets/tr/ofis.webp" alt="" width="1800" height="1013" loading="lazy"><span>Ofis · okul</span></label>
+            <label class="aopt"><input type="radio" name="alan" value="klinik"><img src="assets/tr/klinik.webp" alt="" width="1800" height="1013" loading="lazy"><span>Klinik</span></label>
+            <label class="aopt"><input type="radio" name="alan" value="veteriner"><img src="assets/tr/veteriner.webp" alt="" width="1800" height="1013" loading="lazy"><span>Veteriner</span></label>
+            <label class="aopt"><input type="radio" name="alan" value="asansor"><img src="assets/tr/asansor.webp" alt="" width="1800" height="1013" loading="lazy"><span>Asansör</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="sstep" id="stepSize">
+          <legend><span class="mono">02</span>Büyüklük</legend>
+          <div class="size">
+            <input type="range" id="m2" min="10" max="300" step="5" value="25" aria-label="Alan, metrekare">
+            <label class="size__num"><input type="number" id="m2n" min="10" max="300" step="5" value="25" inputmode="numeric" aria-label="Alan, metrekare"><span>m²</span></label>
+          </div>
+          <div class="stepper-row" id="roomsRow">
+            <span id="roomsLbl">Oda sayısı</span>
+            <div class="stepper" role="group" aria-labelledby="roomsLbl"><button type="button" data-t="rooms" data-d="-1" aria-label="Azalt">−</button><output id="rooms">1</output><button type="button" data-t="rooms" data-d="1" aria-label="Artır">+</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sstep" id="stepCab" hidden>
+          <legend><span class="mono">02</span>Kabin</legend>
+          <div class="stepper-row">
+            <span id="cabLbl">Asansör kabini sayısı</span>
+            <div class="stepper" role="group" aria-labelledby="cabLbl"><button type="button" data-t="cab" data-d="-1" aria-label="Azalt">−</button><output id="cab">1</output><button type="button" data-t="cab" data-d="1" aria-label="Artır">+</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sstep">
+          <legend><span class="mono">03</span>Kaynaklar <small>isteğe bağlı, birden çok seçilebilir</small></legend>
+          <div class="src-opt">
+            <label class="sopt"><input type="checkbox" name="k" value="pet"><span>Evcil hayvan</span></label>
+            <label class="sopt"><input type="checkbox" name="k" value="duman"><span>Sigara · duman</span></label>
+            <label class="sopt"><input type="checkbox" name="k" value="kuf"><span>Nem · küf</span></label>
+            <label class="sopt"><input type="checkbox" name="k" value="yemek"><span>Yemek kokusu</span></label>
+            <label class="sopt"><input type="checkbox" name="k" value="kalabalik"><span>Kalabalık · sık giriş-çıkış</span></label>
+            <label class="sopt"><input type="checkbox" name="k" value="hassas"><span>Hassas biri var</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="scan__side">
+        <div class="plan" aria-hidden="true">
+          <svg id="plan" viewBox="0 0 360 260"></svg>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <p class="mono plan__tag" id="planTag">KAPSAMA · %100</p>
+        </div>
+        <div class="result" id="scanResult" aria-live="polite">
+          <div class="result__head">
+            <img id="rImg" src="assets/wellisair/urun-1.webp" alt="" width="1500" height="943">
+            <div>
+              <p class="mono result__k">ÖNERİMİZ <span class="tag-ex">örnek hesap</span></p>
+              <h3 id="rTitle">1 × Wellisair WADU-02</h3>
+            </div>
+          </div>
+          <p class="mono result__data" id="rData">ALAN 25 m² · CİHAZ 1 · KARTUŞ/YIL 4</p>
+          <p class="result__price"><b id="rPrice">24.300 ₺</b><small id="rPriceNote">cihaz + 1 yıllık kartuş aboneliği (örnek)</small></p>
+          <ul class="result__notes" id="rNotes"></ul>
+          <div class="result__cta">
+            <button class="btn btn--solid" type="button" id="rAdd">Sepete ekle</button>
+            <button class="btn btn--line" type="button" id="rQuote">Kurumsal teklif al</button>
+          </div>
+          <p class="result__fine" id="rFine">Hesap yaklaşık bir öneridir. Sepete cihaz ve ilk kartuş eklenir; abonelik 90 günde bir yenilenir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scanbar" id="scanBar" hidden>
+    <p><b id="sbTitle">1 cihaz</b><span id="sbPrice">~24.300 ₺</span></p>
+    <a class="btn btn--solid" href="#scanResult">Gör</a>
+  </div>
 </section>
 
 <!-- 11. Abonelik -->
@@ -503,5 +594,6 @@
 </dialog>
 
 <script src="js/main.js" defer></script>
+<script src="js/odani-tara.js" defer></script>
 </body>
 </html>

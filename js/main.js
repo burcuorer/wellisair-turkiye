@@ -205,10 +205,14 @@
     const badge = $('#cartCount'); badge.textContent = count; badge.classList.toggle('has', count > 0);
   };
   render();
+  const addItem = (id, name, price, qty = 1) => {
+    const it = cart.get(id) || { name, price: +price, qty: 0 }; it.qty += qty; cart.set(id, it); render();
+  };
+  window.waCart = { add: addItem, open: () => openCart(true) };
   $$('.add').forEach(btn => btn.addEventListener('click', () => {
     const src = btn.dataset.id ? btn : btn.closest('[data-id]');
     const { id, name, price } = src.dataset;
-    const it = cart.get(id) || { name, price: +price, qty: 0 }; it.qty++; cart.set(id, it); render();
+    addItem(id, name, price);
     const label = btn.textContent; btn.classList.add('is-added'); btn.textContent = 'Sepete eklendi ✓';
     setTimeout(() => { btn.classList.remove('is-added'); btn.textContent = label; }, 1400);
   }));

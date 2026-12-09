@@ -2,6 +2,17 @@
 
 Her işin sonunda buraya kısa bir satır eklenir. Dil: müşteriye anlatılacak gibi, sade.
 
+## BRIEF-03 — "Odanı tara" ve yerel sahneler (09.12.2026)
+
+- **Odanı tara:** Ziyaretçi alanını (ev, çocuk odası, ofis, klinik, veteriner, asansör), metrekareyi ve varsa kaynağı (evcil hayvan, nem, duman…) seçiyor; kaç cihaz gerektiğini, yıllık maliyeti ve odanın planını anında görüyor. Rakip sitelerde bu yok; "hangi cihazı, kaç tane?" sorusunu satış ekibine gelmeden yanıtlıyor.
+- **Canlı plan:** Oda ölçüye göre büyüyor, cihazlar ve kapsama halkaları yerleşiyor, kapsama tamamsa "KAPSAMA ✓" yazıyor. Sitenin teknolojik dilini bir hesap makinesine taşıdık.
+- **İki çıkış:** Küçük alanlarda "Sepete ekle" cihazı ve kartuş aboneliğini birlikte sepete koyuyor. Büyük alan, klinik ve asansörde "Kurumsal teklif al" öne çıkıyor ve formu hesaplanan adetle dolduruyor.
+- **Hesap kuralları örnek:** WADU-02 için 50 m², Nuvohla Room için 40 m² kabul edildi; kartta "örnek hesap" etiketi var. Müşteri onaylayınca tek dosyadan değişiyor.
+- **Sağlık iddiası yok:** Notlar yerleşim ve kullanım önerisi veriyor ("görünür küfte önce kaynağın temizlenmesi gerekir", "sağlıkla ilgili konularda hekiminize danışın").
+- **Paylaşılabilir sonuç:** Seçimler adres çubuğuna yazılıyor; satış ekibi bir müşteriye hazır hesabı link olarak gönderebilir.
+- **Türkiye'den sahneler:** Kullanım alanlarında İstanbul salonu, çocuk odası (nazar boncuğuyla), mutfak, Maslak manzaralı ofis, klinik, veteriner ve asansör sahneleri var; gerçek ürün yerleştirildi, hidroksil molekülleri CGI olarak eklendi. Yapay zekâ ile üretildi; yayından önce logo ve detay kontrolü gerekiyor.
+- **Mobil:** Sonuç kartı ekranda değilken altta küçük bir özet çubuğu duruyor.
+
 ## BRIEF-02 — Ana sayfanın yeniden tasarımı (09.12.2026)
 
 - **Ürün ilk ekranda:** Bu bir satış sitesi; ziyaretçi cihazı, fiyatı ve "Sepete ekle"yi ilk bakışta görüyor. İlk prototipte ürün hiç görünmüyordu.

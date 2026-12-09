@@ -39,6 +39,7 @@
 
   /* Onay */
   --leaf: #2F8A78;
+  --amber: #C98A1E;    /* yalnızca uyarı noktası */
 
   /* Çizgi, gölge (zemine göre renkli) */
   --line: rgba(14, 32, 42, .10);
