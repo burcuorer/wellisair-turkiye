@@ -2,6 +2,11 @@
 
 Her işin sonunda buraya kısa bir satır eklenir. Dil: müşteriye anlatılacak gibi, sade.
 
+## Hidroksil filmi ve kaynak çipleri (10.12.2026)
+
+- **"Atmosfer her gün kendini temizler" bölümü artık bir film:** Gemini (Veo) ile ürettiğimiz 30 saniyelik CGI film (Üret/Yayıl → Parçala → hologram laboratuvar) bölümün arka planında sessiz döngüde oynuyor. Bölüm ekrana gelince yükleniyor, ekrandan çıkınca duruyor; hareket azaltma tercihinde orman görseli kalıyor. Hero görselleri olduğu gibi kaldı.
+- **Odanı tara · kaynaklar planın içinde:** Evcil hayvan, nem, duman gibi seçenekler artık 3B planın hemen altında, aynı koyu panelde. Seçince plan üzerinde turuncu rozet ve sis anında beliriyor; ziyaretçi seçimin etkisini aynı bakışta görüyor.
+
 ## Laboratuvar 4. adım ve "Odanı tara" düzeni (09.12.2026 gece)
 
 - **4. adım "Sürdür":** Üret → Yayıl → Parçala adımlarının her biri artık animasyon ekranı sabitken tam oynuyor; dördüncü adım döngünün sürekliliğini (7/24, 3,6 W, 90 günde bir kartuş) anlatıyor ve bölümü kapatıyor. Adımlar arası kaydırma kısaldı.

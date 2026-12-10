@@ -13,6 +13,7 @@ Dosyalar 09.12.2026'da tarayıcı üzerinden indirildi, web için işlendi ve bu
 | `wellisair/kartus-takma.webp` | slide6 | Yazı kırpıldı | Hero sahne 4, abonelik, menü |
 | `wellisair/urun-1..5.webp` | airtecnics.com | WebP | Ürün kartı, menü |
 | `wellisair/wadu-3b.webp`, `nuvohla-room/room-3b.webp`, `nuvohla-lift/lift-3b.webp` | urun-1, room/1, lift/1 | Beyaz arka plan temizlendi (şeffaf WebP) | Laboratuvar 3B ürün, molekül sahnesi, ürün kartları |
+| `video/hidroksil-film.mp4` (+ .webp poster) | Gemini/Veo ile üretildi, 10.12.2026 · parçalar Drive "04 Video" | 3 parça birleştirildi, 1280×720, sessiz, CRF 30 | Doğa bölümü arka plan filmi |
 | `tr/salon, cocuk-odasi, mutfak, ofis, klinik, veteriner, asansor.webp` | Gemini ile üretildi (gerçek ürün görseli referans verildi), 09.12.2026 · orijinaller Drive "03 Yerel sahneler" | 1800 px WebP | Hero sahne 3, Kullanım alanları, Odanı tara · **yayın öncesi logo kontrolü; veteriner sahnesinde küçük İngilizce tabela var** |
 | `nuvohla-room/1..5.webp`, `olculer.svg` | airtecnics.com | WebP | Ürün kartı, alanlar, kurumsal |
 | `nuvohla-lift/1..4.webp`, `olculer.svg` | airtecnics.com | WebP | Ürün kartı, alanlar, menü |

@@ -30,7 +30,7 @@
   const read = () => {
     state.alan = form.alan.value;
     state.m2 = Math.min(300, Math.max(10, +m2.value || 25));
-    state.k = $$('input[name="k"]:checked', form).map(i => i.value);
+    state.k = $$('input[name="k"]:checked').map(i => i.value);
   };
 
   const calc = () => {
@@ -242,6 +242,7 @@
 
   /* ---- Olaylar ---- */
   form.addEventListener('change', e => { if (e.target !== m2n) render(); });
+  $('.plan__src')?.addEventListener('change', () => render());
   m2.addEventListener('input', () => { m2n.value = m2.value; render(); });
   m2n.addEventListener('change', () => { const v = Math.min(300, Math.max(10, Math.round((+m2n.value || 25) / 5) * 5)); m2.value = v; render(); });
   $$('.stepper button', form).forEach(b => b.addEventListener('click', () => {
@@ -266,7 +267,7 @@
   $$('[data-area]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const inp = form.querySelector(`input[name="alan"][value="${a.dataset.area}"]`); if (inp) inp.checked = true;
-    if (a.dataset.src) { const s = form.querySelector(`input[name="k"][value="${a.dataset.src}"]`); if (s) s.checked = true; }
+    if (a.dataset.src) { const s = document.querySelector(`input[name="k"][value="${a.dataset.src}"]`); if (s) s.checked = true; }
     render(true);
   }));
 
@@ -285,7 +286,7 @@
     if (q.get('m2')) m2.value = q.get('m2');
     if (q.get('oda')) state.rooms = Math.min(6, Math.max(1, +q.get('oda')));
     if (q.get('kabin')) state.cab = Math.min(20, Math.max(1, +q.get('kabin')));
-    (q.get('k') || '').split(',').forEach(k => { const c = form.querySelector(`input[name="k"][value="${k}"]`); if (c) c.checked = true; });
+    (q.get('k') || '').split(',').forEach(k => { const c = document.querySelector(`input[name="k"][value="${k}"]`); if (c) c.checked = true; });
     render(true);
   } else render();
 })();

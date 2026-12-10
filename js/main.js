@@ -108,6 +108,17 @@
   });
 
   /* Doğanın yöntemi: kaydırınca yakınlaşma */
+  /* Doğa bölümü: hidroksil filmi görünür olunca yüklenir ve oynar */
+  const nv = $('.nature__video');
+  if (nv && !reduced) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const s = $('source', nv); if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; nv.load(); }
+        nv.play().then(() => nv.classList.add('is-on')).catch(() => {});
+      } else nv.pause();
+    }, { rootMargin: '200px 0px' }).observe(nv);
+  }
+
   const nature = $('.nature');
   if (nature && !reduced) {
     const img = $('.nature__img img');
