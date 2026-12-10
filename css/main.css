@@ -626,3 +626,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .plan__src .sopt:hover span { border-color: var(--glow); }
 .plan__src .sopt:has(input:checked) span { color: #1A1206; background: #F2B14A; border-color: #F2B14A; box-shadow: 0 0 18px rgba(242, 177, 74, .45); }
 .plan__src .sopt:has(input:focus-visible) span { outline-color: var(--glow); }
+
+.nature__play { position: absolute; z-index: 2; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: var(--white); font-size: .875rem; font-weight: 600; background: rgba(7, 26, 38, .55); border: 1px solid rgba(95, 227, 240, .4); backdrop-filter: blur(8px); }
+.nature__play:hover { background: rgba(7, 26, 38, .8); }

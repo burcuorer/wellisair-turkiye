@@ -108,15 +108,28 @@
   });
 
   /* Doğanın yöntemi: kaydırınca yakınlaşma */
-  /* Doğa bölümü: hidroksil filmi görünür olunca yüklenir ve oynar */
-  const nv = $('.nature__video');
-  if (nv && !reduced) {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        const s = $('source', nv); if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; nv.load(); }
-        nv.play().then(() => nv.classList.add('is-on')).catch(() => {});
-      } else nv.pause();
-    }, { rootMargin: '200px 0px' }).observe(nv);
+  /* Doğa bölümü: hidroksil filmi. Otomatik oynatma engellenirse (Safari düşük güç modu vb.)
+     ya da hareket azaltma açıksa filmin karesi görünür, "Filmi izle" düğmesiyle oynatılır. */
+  const nv = $('.nature__video'), npb = $('.nature__play');
+  if (nv) {
+    nv.classList.add('is-on');
+    const setBtn = () => {
+      npb.hidden = false;
+      npb.setAttribute('aria-label', nv.paused ? 'Filmi oynat' : 'Filmi durdur');
+      npb.innerHTML = nv.paused
+        ? '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg><span>Filmi izle</span>'
+        : '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg><span>Durdur</span>';
+    };
+    nv.addEventListener('play', setBtn); nv.addEventListener('pause', setBtn);
+    npb.addEventListener('click', () => { nv.paused ? nv.play().catch(() => {}) : nv.pause(); });
+    if (reduced) { nv.removeAttribute('autoplay'); nv.pause(); setBtn(); }
+    else {
+      let userPaused = false;
+      npb.addEventListener('click', () => { userPaused = !nv.paused; });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!userPaused) nv.play().catch(setBtn); } else nv.pause();
+      }, { rootMargin: '100px 0px' }).observe(nv);
+    }
   }
 
   const nature = $('.nature');

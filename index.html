@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/wellisair/hero-urun-mavi.webp">
-<link rel="stylesheet" href="css/tokens.css?v=6">
-<link rel="stylesheet" href="css/main.css?v=6">
+<link rel="stylesheet" href="css/tokens.css?v=7">
+<link rel="stylesheet" href="css/main.css?v=7">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -137,12 +137,13 @@
 <!-- 4. Doğanın yöntemi -->
 <section class="nature" aria-labelledby="nature-title">
   <div class="nature__img"><img src="assets/wellisair/cgi-orman-hidroksil.webp" alt="" width="1800" height="1216" loading="lazy">
-    <video class="nature__video" muted loop playsinline preload="none" poster="assets/video/hidroksil-film.webp" aria-hidden="true"><source data-src="assets/video/hidroksil-film.mp4" type="video/mp4"></video>
+    <video class="nature__video" muted loop playsinline autoplay preload="metadata" poster="assets/video/hidroksil-film.webp" aria-hidden="true"><source src="assets/video/hidroksil-film.mp4" type="video/mp4"></video>
   </div>
   <div class="wrap nature__copy">
     <h2 id="nature-title" class="reveal">Atmosfer her gün kendini temizler. <span>Bunu yapan molekülün adı hidroksil.</span></h2>
     <p class="reveal">Güneş ışığı ve nem buluştuğunda oluşan hidroksil (OH), havadaki kirleticilerle tepkimeye girip onları parçalar. Bilim insanları ona "atmosferin deterjanı" der. Wellisair bu doğal süreci kapalı alanda, güvenli ve düşük yoğunlukta yeniden üretir.</p>
   </div>
+  <button class="nature__play" type="button" aria-label="Filmi oynat" hidden><svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg><span>Filmi izle</span></button>
 </section>
 
 <!-- 5. Laboratuvar: nasıl çalışır -->
@@ -611,7 +612,7 @@
   <video controls playsinline preload="none"></video>
 </dialog>
 
-<script src="js/main.js?v=6" defer></script>
-<script src="js/odani-tara.js?v=6" defer></script>
+<script src="js/main.js?v=7" defer></script>
+<script src="js/odani-tara.js?v=7" defer></script>
 </body>
 </html>
