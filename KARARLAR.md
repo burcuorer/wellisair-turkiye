@@ -58,3 +58,4 @@ Her işin sonunda buraya kısa bir satır eklenir. Dil: müşteriye anlatılacak
 - **Ev için sepet, kurum için teklif:** İki farklı alıcı tek sitede, iki ayrı yol.
 - **Kartuş aboneliği:** Tekrarlayan gelir ve müşterinin kartuş değişimini unutmaması.
 - **Performans:** Videolar sessiz ve hafif, hareket hassasiyeti olanlara statik görünüm.
+- **Yeni ürün görseli (22.12.2026):** Wellisair WADU-02'nin şeffaf zeminli yeni ürün görseli (`assets/wellisair/wadu-urun.webp`), eski `wadu-3b.webp`'nin yerine ürün kartında, "Nasıl çalışır" sahnesinde ve oda haritasında kullanılıyor. Ürünü yan açıdan, paneli ve logosuyla daha gerçekçi gösteriyor. Döndürülebilir 3D model (GLB) ayrıca hazırlanıyor.
